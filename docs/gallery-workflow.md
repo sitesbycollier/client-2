@@ -24,7 +24,8 @@ albums** in Pages CMS. `src/data/gallery.ts` loads that content automatically.
 
 Use the free Pages CMS editor to create albums, select or upload multiple photos,
 and save. Staff can also reorder or hide albums and add optional captions.
-Uploads live in `public/assets/uploads`; production builds resize them and generate
+New uploads default to `public/assets/uploads`. The media library also includes
+existing website images so staff can preview and reuse them. Production builds resize photos and generate
 640px thumbnails automatically. Saving content on `main` triggers checked
 publishing through `.github/workflows/publish.yml`.
 

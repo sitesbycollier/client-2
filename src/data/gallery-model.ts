@@ -25,10 +25,8 @@ export type AlbumContent = {
 };
 
 export function thumbnailFor(image: string): string {
-  if (image.startsWith("/assets/gallery/"))
-    return image.replace("/full/", "/thumb/");
-  if (image.startsWith("/assets/uploads/"))
-    return image.replace("/assets/uploads/", "/assets/thumbnails/") + ".webp";
+  if (image.startsWith("/assets/"))
+    return image.replace("/assets/", "/assets/thumbnails/") + ".webp";
   return image;
 }
 

@@ -13,7 +13,7 @@ async function optimize(directory, root, relative = "") {
       continue;
     }
     if (!/\.(jpe?g|png|webp)$/i.test(name)) continue;
-    const destination = path.join(root, "dist/assets/uploads", name);
+    const destination = path.join(root, "dist/assets", name);
     const thumb = path.join(root, "dist/assets/thumbnails", name + ".webp");
     await mkdir(path.dirname(destination), { recursive: true });
     await mkdir(path.dirname(thumb), { recursive: true });
@@ -41,7 +41,7 @@ async function optimize(directory, root, relative = "") {
   }
 }
 export async function prepareMedia(root) {
-  const input = path.join(root, "public/assets/uploads");
+  const input = path.join(root, "public/assets");
   await mkdir(input, { recursive: true });
   await mkdir(path.join(root, "dist"), { recursive: true });
   await optimize(input, root);

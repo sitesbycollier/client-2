@@ -170,13 +170,13 @@ test("albums support additions, sorting, hidden and empty albums, captions and o
     albums.map((item) => item.title),
     ["First", "Later"],
   );
-  assert.equal(albums[0].cover, "/assets/thumbnails/b.jpg.webp");
+  assert.equal(albums[0].cover, "/assets/thumbnails/uploads/b.jpg.webp");
   assert.equal(albums[0].photos[0].alt, "Community gathering");
   assert.equal(albums[0].photos[0].caption, "Community gathering");
   assert.equal(albums[0].date, "");
   assert.equal(
     thumbnailFor("/assets/gallery/luna-jamz/full/luna-jamz-01.jpg"),
-    "/assets/gallery/luna-jamz/thumb/luna-jamz-01.jpg",
+    "/assets/thumbnails/gallery/luna-jamz/full/luna-jamz-01.jpg.webp",
   );
   assert.deepEqual(buildGalleryAlbums({}), []);
 });
@@ -212,7 +212,7 @@ test("board is hidden when empty and respects visibility, order and optional por
 });
 
 test("free-plan setup uses repository uploads and automatic main-branch publishing", () => {
-  assert.equal(config.media.input, "public/assets/uploads");
+  assert.equal(config.media.input, "public/assets");
   assert.ok(!config.media.storage);
   const workflow = yaml.load(
     fs.readFileSync(path.join(root, ".github/workflows/publish.yml"), "utf8"),
@@ -240,7 +240,7 @@ test("uploaded photos are resized and get real gallery thumbnails", async () => 
       path.join(temporary, "dist/assets/uploads/sample.jpg"),
     ).metadata();
     const thumbnail = await sharp(
-      path.join(temporary, "dist/assets/thumbnails/sample.jpg.webp"),
+      path.join(temporary, "dist/assets/thumbnails/uploads/sample.jpg.webp"),
     ).metadata();
     assert.equal(photo.width, 1800);
     assert.equal(thumbnail.width, 640);

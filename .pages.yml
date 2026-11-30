@@ -1,7 +1,7 @@
 # AIM content editor. Content saves on main publish automatically after checks.
 media:
-  input: public/assets/uploads
-  output: /assets/uploads
+  input: public/assets
+  output: /assets
   extensions:
     - jpg
     - jpeg
@@ -100,6 +100,7 @@ content:
             - jpeg
             - png
             - webp
+          path: public/assets/uploads
       - name: order
         label: Display order (smaller first)
         type: number
@@ -119,6 +120,7 @@ content:
             - jpeg
             - png
             - webp
+          path: public/assets/uploads
         description: Select or upload multiple photos. Rearrange them here; save the album to publish.
       - name: captions
         label: Photo captions (optional)
@@ -138,6 +140,7 @@ content:
                 - jpeg
                 - png
                 - webp
+              path: public/assets/uploads
           - name: caption
             label: Caption and image description
             type: text
@@ -186,6 +189,7 @@ content:
                 - jpeg
                 - png
                 - webp
+              path: public/assets/uploads
           - name: order
             label: Display order (smaller first)
             type: number
@@ -218,6 +222,7 @@ content:
                     - jpeg
                     - png
                     - webp
+                  path: public/assets/uploads
               - name: location
                 label: Location and Organization Type
                 type: string
@@ -346,6 +351,7 @@ content:
                         - jpeg
                         - png
                         - webp
+                      path: public/assets/uploads
                   - name: alt
                     label: Image Description for Screen Readers
                     type: string
@@ -393,6 +399,7 @@ content:
                         - jpeg
                         - png
                         - webp
+                      path: public/assets/uploads
                   - name: alt
                     label: Image Description for Screen Readers
                     type: string
@@ -417,7 +424,9 @@ content:
               - name: goalAmount
                 label: Campaign Goal Display Amount
                 type: string
-                description: Preserved display value pending shared campaign settings integration.
+                description: >-
+                  When changing the goal, also update the campaign page and footer so the displayed amounts
+                  agree.
               - name: projectLink
                 label: Project Button
                 type: object
@@ -620,6 +629,7 @@ content:
                     - jpeg
                     - png
                     - webp
+                  path: public/assets/uploads
           - name: mission
             label: Our Mission
             type: object
@@ -684,6 +694,7 @@ content:
                         - jpeg
                         - png
                         - webp
+                      path: public/assets/uploads
                   - name: alt
                     label: Photo Description for Screen Readers
                     type: string
@@ -800,6 +811,7 @@ content:
                     - jpeg
                     - png
                     - webp
+                  path: public/assets/uploads
               - name: button
                 label: Campaign button
                 type: object
@@ -856,6 +868,7 @@ content:
                         - jpeg
                         - png
                         - webp
+                      path: public/assets/uploads
                   - name: title
                     label: Rendering title
                     type: string
@@ -901,6 +914,7 @@ content:
                         - jpeg
                         - png
                         - webp
+                      path: public/assets/uploads
                   - name: title
                     label: Rendering title
                     type: string
@@ -1097,6 +1111,7 @@ content:
                     - jpeg
                     - png
                     - webp
+                  path: public/assets/uploads
           - name: calendar
             label: Events Calendar
             type: object
@@ -1177,6 +1192,7 @@ content:
                         - jpeg
                         - png
                         - webp
+                      path: public/assets/uploads
                   - name: alt
                     label: Image description
                     type: text
@@ -1260,13 +1276,16 @@ content:
                     - jpeg
                     - png
                     - webp
+                  path: public/assets/uploads
               - name: goalLabel
                 label: Campaign Goal Label
                 type: string
               - name: goalAmount
                 label: Campaign Goal Display Amount
                 type: string
-                description: Preserved display value pending shared campaign settings integration.
+                description: >-
+                  When changing the goal, also update the campaign page and footer so the displayed amounts
+                  agree.
           - name: caseForSupport
             label: Case for Support
             type: object
@@ -1294,6 +1313,7 @@ content:
                         - jpeg
                         - png
                         - webp
+                      path: public/assets/uploads
                   - name: alt
                     label: Image Description for Screen Readers
                     type: string
@@ -1451,6 +1471,7 @@ content:
                     - jpeg
                     - png
                     - webp
+                  path: public/assets/uploads
           - name: ways
             label: Ways to Help
             type: object
@@ -1653,6 +1674,7 @@ content:
                 - jpeg
                 - png
                 - webp
+              path: public/assets/uploads
         format: json
       - name: updates
         label: Email Updates
@@ -1690,6 +1712,7 @@ content:
                     - jpeg
                     - png
                     - webp
+                  path: public/assets/uploads
           - name: signup
             label: Email Signup
             type: object
