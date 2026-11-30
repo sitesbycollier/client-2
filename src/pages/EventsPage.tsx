@@ -1,6 +1,7 @@
 import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
-import { airtableEventsUrl, eventsSignupPath } from "@/data/externalLinks";
+import { eventsSignupPath } from "@/data/externalLinks";
+import EventListings from "@/components/EventListings";
 import { eventsContent as content } from "@/data/.cms-content";
 import {
   BookOpen,
@@ -52,26 +53,7 @@ export default function EventsPage() {
           </Link>
         </div>
 
-        {airtableEventsUrl ? (
-          <div className="border border-border bg-white shadow-sm overflow-hidden">
-            <iframe
-              title={content.calendar.iframeTitle}
-              src={airtableEventsUrl}
-              className="w-full min-h-[760px]"
-              frameBorder="0"
-              loading="lazy"
-            />
-          </div>
-        ) : (
-          <div className="border border-border bg-muted p-8 text-center">
-            <h3 className="font-heading text-2xl text-foreground mb-3">
-              {content.calendar.fallbackTitle}
-            </h3>
-            <p className="text-sm text-muted-foreground font-sans max-w-xl mx-auto">
-              {content.calendar.fallbackDescription}
-            </p>
-          </div>
-        )}
+        <EventListings copy={content.calendar} />
       </section>
 
       <section className="bg-muted border-y border-border">

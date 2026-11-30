@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import path from "node:path";
+import { validateEventDates } from "./event-validation.mjs";
 
 function fail(location, message) {
   throw new Error(`${location}: ${message}`);
@@ -109,6 +110,14 @@ export function validateContent(root, config) {
     for (const file of files) {
       const data = JSON.parse(fs.readFileSync(file, "utf8"));
       validateFields(data, entry.fields, path.relative(root, file), root);
+      if (entry.name === "event-list") {
+        validateEventDates(data, path.relative(root, file));
+        checkUrl(
+          data.registrationUrl,
+          `${path.relative(root, file)}.registrationUrl`,
+          { root },
+        );
+      }
       results.push(file);
     }
   }
@@ -122,7 +131,6 @@ export function validateContent(root, config) {
     fail("Contact phone", "enter a US phone number including area code");
   for (const key of [
     "donateUrl",
-    "airtableEventsUrl",
     "brevoFormUrl",
     "facebookUrl",
     "instagramUrl",
@@ -130,8 +138,6 @@ export function validateContent(root, config) {
     "galleryEmbedUrl",
   ])
     checkUrl(settings[key], key, { root });
-  if (new URL(settings.airtableEventsUrl).hostname !== "airtable.com")
-    fail("Calendar link", "use the Airtable embed URL");
   if (!new URL(settings.brevoFormUrl).hostname.endsWith(".sibforms.com"))
     fail("Email signup link", "use the Brevo form URL");
   return results;

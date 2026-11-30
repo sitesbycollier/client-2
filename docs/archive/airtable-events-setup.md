@@ -1,5 +1,8 @@
 # AIM Airtable Events Setup
 
+Historical reference only. Airtable was replaced by the free Pages CMS Events
+collection. Follow `../content-editor-guide.md` instead. The old base was not deleted.
+
 Use one Airtable base named `AIM Website`.
 
 ## Events Table

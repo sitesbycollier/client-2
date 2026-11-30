@@ -6,6 +6,7 @@ import { createRequire } from "node:module";
 import os from "node:os";
 import sharp from "sharp";
 import { prepareMedia } from "./prepare-media.mjs";
+import { validateEventDates } from "./event-validation.mjs";
 import ts from "typescript";
 import * as yaml from "js-yaml";
 import React from "react";
@@ -47,6 +48,13 @@ const { buildGalleryAlbums, thumbnailFor } = loadTs(
 );
 const BoardMembers = loadTs("src/components/BoardMembers.tsx").default;
 const { normalizeContent } = loadTs("src/data/content-model.ts");
+const {
+  buildEvents,
+  splitEvents,
+  eventCalendarFile,
+  eventDateLabel,
+  eventTimeLabel,
+} = loadTs("src/data/event-model.ts");
 
 test("every configured content file and referenced image is valid", () => {
   const fixedFiles = contentEntries(config.content).filter(
@@ -337,4 +345,152 @@ test("deleting every album still allows publishing", () => {
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true });
   }
+});
+
+test("CMS events sort by date, hide unpublished records and retain past events", () => {
+  const events = buildEvents({
+    "events/later.json": {
+      title: "Later",
+      start: "2027-01-10T15:00",
+      location: "Hot Springs",
+    },
+    "events/earlier.json": {
+      title: "Earlier",
+      start: "2026-12-06T15:00",
+      end: "2026-12-06T17:30",
+      location: "Hot Springs",
+    },
+    "events/hidden.json": {
+      title: "Hidden",
+      start: "2026-12-01T15:00",
+      location: "Hot Springs",
+      published: false,
+    },
+  });
+  assert.deepEqual(
+    events.map((event) => event.title),
+    ["Earlier", "Later"],
+  );
+  assert.equal(events[0].flyer, undefined);
+  const groups = splitEvents(events, Date.parse("2026-12-07T00:00:00Z"));
+  assert.deepEqual(
+    groups.upcoming.map((event) => event.title),
+    ["Later"],
+  );
+  assert.deepEqual(
+    groups.past.map((event) => event.title),
+    ["Earlier"],
+  );
+  assert.equal(eventTimeLabel(events[0]), "3:00 PM - 5:30 PM Central");
+  assert.equal(eventDateLabel(events[0]), "Sunday, December 6, 2026");
+  assert.deepEqual(buildEvents({}), []);
+});
+
+test("event dates reject impossible dates, backwards ends and unsafe ticket links", () => {
+  assert.throws(
+    () => validateEventDates({ start: "2027-02-30T15:00" }, "Event"),
+    /invalid/,
+  );
+  assert.throws(
+    () => validateEventDates({ start: "2027-03-14T02:30" }, "Event"),
+    /invalid Central/,
+  );
+  assert.throws(
+    () =>
+      validateEventDates(
+        { start: "2027-01-10T15:00", end: "2027-01-10T14:00" },
+        "Event",
+      ),
+    /end after/,
+  );
+  assert.throws(
+    () => validateEventDates({ start: "2027-01-10" }, "Event"),
+    /choose a start/,
+  );
+  assert.doesNotThrow(() =>
+    validateEventDates(
+      { start: "2027-01-10", end: "2027-01-10", allDay: true },
+      "Event",
+    ),
+  );
+  const schema = contentEntries(config.content).find(
+    (entry) => entry.name === "event-list",
+  );
+  assert.ok(schema);
+  assert.equal(
+    schema.fields.find((field) => field.name === "flyer").type,
+    "image",
+  );
+  assert.ok(!schema.fields.find((field) => field.name === "flyer").required);
+  assert.throws(
+    () =>
+      validateFields(
+        {
+          title: "Test",
+          start: "2027-01-10T15:00",
+          location: "Test venue",
+          registrationUrl: "javascript:alert(1)",
+        },
+        schema.fields,
+        "Event",
+        root,
+      ),
+    /invalid format/,
+  );
+});
+
+test("calendar downloads preserve Central time, daylight saving time and all-day end dates", () => {
+  const make = (data) =>
+    buildEvents({
+      "events/example.json": {
+        title: "AIM event",
+        location: "Hot Springs",
+        ...data,
+      },
+    })[0];
+  assert.ok(
+    eventCalendarFile(
+      make({ start: "2027-01-10T15:00", end: "2027-01-10T17:30" }),
+    ).includes("DTSTART:20270110T210000Z"),
+  );
+  assert.ok(
+    eventCalendarFile(
+      make({ start: "2027-07-11T15:00", end: "2027-07-11T17:30" }),
+    ).includes("DTSTART:20270711T200000Z"),
+  );
+  const allDay = eventCalendarFile(
+    make({ start: "2027-01-10", end: "2027-01-11", allDay: true }),
+  );
+  assert.ok(allDay.includes("DTSTART;VALUE=DATE:20270110"));
+  assert.ok(allDay.includes("DTEND;VALUE=DATE:20270112"));
+  assert.equal(
+    eventTimeLabel(make({ start: "2027-01-10", allDay: true })),
+    "All day",
+  );
+  assert.ok(
+    eventCalendarFile(make({ start: "2027-01-10T15:00" })).includes(
+      "DTSTART:20270110T210000Z",
+    ),
+  );
+  assert.ok(
+    eventCalendarFile(
+      make({ start: "2027-01-10T15:00", cancelled: true }),
+    ).includes("STATUS:CANCELLED"),
+  );
+});
+
+test("an empty event collection is publishable and Airtable is disconnected", () => {
+  const settings = JSON.parse(
+    fs.readFileSync(path.join(root, "src/content/settings.json"), "utf8"),
+  );
+  assert.ok(!("airtableEventsUrl" in settings));
+  const page = fs.readFileSync(
+    path.join(root, "src/pages/EventsPage.tsx"),
+    "utf8",
+  );
+  assert.ok(!page.includes("<iframe"));
+  assert.ok(page.includes("<EventListings"));
+  assert.doesNotThrow(() => validateContent(root, config));
+  const api = fs.readFileSync(path.join(root, "src/data/events.ts"), "utf8");
+  assert.ok(api.includes("import.meta.glob"));
 });

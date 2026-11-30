@@ -13,8 +13,6 @@ export const contact = {
 export const donateUrl =
   import.meta.env.VITE_STRIPE_DONATE_URL || settings.donateUrl;
 
-export const airtableEventsUrl =
-  import.meta.env.VITE_AIRTABLE_EVENTS_EMBED_URL || settings.airtableEventsUrl;
 export const brevoFormUrl =
   import.meta.env.VITE_BREVO_FORM_URL || settings.brevoFormUrl;
 export const galleryUploadUrl =

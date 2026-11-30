@@ -2,16 +2,24 @@
   "hero": {
     "eyebrow": "Programs & Events",
     "title": "Art in Motion Programs and Events",
-    "description": "Explore AIM's upcoming calendar, monthly community dances, and program pillars hosted by Art in Motion in Hot Springs.",
+    "description": "Explore AIM's upcoming events, monthly community dances, and program pillars hosted by Art in Motion in Hot Springs.",
     "backgroundImage": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=1600&q=80"
   },
   "calendar": {
-    "eyebrow": "Calendar",
-    "title": "Upcoming Events",
+    "eyebrow": "Community Events",
+    "title": "Events at AIM",
     "signupLabel": "Get Event Updates",
-    "iframeTitle": "Art in Motion events calendar",
-    "fallbackTitle": "Events Calendar Coming Soon",
-    "fallbackDescription": "The Airtable events calendar is ready to connect once the public calendar view embed URL is added to the site build settings."
+    "upcomingLabel": "Upcoming",
+    "pastLabel": "Past events",
+    "emptyTitle": "More events are on the way",
+    "emptyDescription": "Check back for upcoming dances, classes, and community gatherings, or join our email list for announcements.",
+    "pastEmptyTitle": "No past events to display",
+    "pastEmptyDescription": "Past events will appear here after they have taken place.",
+    "detailsLabel": "View details",
+    "flyerLabel": "View flyer",
+    "registerLabel": "Register / Get tickets",
+    "addCalendarLabel": "Add to calendar",
+    "cancelledLabel": "Cancelled"
   },
   "dances": {
     "eyebrow": "Current Programming",
@@ -27,7 +35,7 @@
         "time": "6:30 - 9:00 pm"
       }
     ],
-    "admission": "$15 at the door \u00a0\u00b7\u00a0 Heavy hors d'oeuvres served at every event",
+    "admission": "$15 at the door  ·  Heavy hors d'oeuvres served at every event",
     "image": {
       "src": "/assets/images/monthly-3.jpg",
       "alt": ""

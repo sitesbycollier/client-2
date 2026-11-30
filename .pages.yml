@@ -38,10 +38,6 @@ content:
         label: Stripe donation link
         type: string
         required: true
-      - name: airtableEventsUrl
-        label: Airtable calendar embed link
-        type: string
-        required: true
       - name: brevoFormUrl
         label: Brevo signup form embed link
         type: string
@@ -62,6 +58,89 @@ content:
         label: Website description in search results
         type: text
         required: true
+  - name: event-list
+    label: Events
+    type: collection
+    path: src/content/event-list
+    format: json
+    filename: "{start}-{primary}.json"
+    subfolders: false
+    create:
+      label: Add an event
+    view:
+      primary: title
+      fields:
+        - title
+        - start
+        - location
+        - published
+      default:
+        sort: start
+        order: asc
+    fields:
+      - name: title
+        label: Event title
+        type: string
+        required: true
+      - name: start
+        label: Date and start time (Hot Springs / Central)
+        type: date
+        required: true
+        default: ""
+        options:
+          time: true
+          format: yyyy-MM-dd'T'HH:mm
+          step: 60
+      - name: end
+        label: End date and time (optional)
+        type: date
+        default: ""
+        options:
+          time: true
+          format: yyyy-MM-dd'T'HH:mm
+          step: 60
+      - name: allDay
+        label: All-day event
+        type: boolean
+        default: false
+        description: When enabled, times are ignored. For multiple days, the end date is the last day of the event.
+      - name: location
+        label: Venue and address
+        type: string
+        required: true
+      - name: admission
+        label: Admission or price (optional)
+        type: string
+      - name: description
+        label: Event details (optional)
+        type: text
+      - name: flyer
+        label: Flyer Image (optional)
+        type: image
+        options:
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+          path: public/assets/uploads
+      - name: flyerAlt
+        label: Flyer image description (optional)
+        type: string
+      - name: registrationUrl
+        label: Registration or ticket link (optional)
+        type: string
+        pattern:
+          regex: ^https://[^\s]+$
+          message: Use a complete https:// link.
+      - name: cancelled
+        label: Mark event as cancelled
+        type: boolean
+        default: false
+      - name: published
+        label: Show event on website
+        type: boolean
+        default: true
   - name: albums
     label: Gallery albums
     type: collection
@@ -1113,7 +1192,7 @@ content:
                     - webp
                   path: public/assets/uploads
           - name: calendar
-            label: Events Calendar
+            label: Event Listings
             type: object
             required: true
             fields:
@@ -1129,17 +1208,49 @@ content:
                 label: Email signup button text
                 type: string
                 required: true
-              - name: iframeTitle
-                label: Calendar accessibility title
+              - name: upcomingLabel
+                label: Upcoming Label
                 type: string
                 required: true
-              - name: fallbackTitle
-                label: Heading when calendar is unavailable
+              - name: pastLabel
+                label: Past Label
                 type: string
                 required: true
-              - name: fallbackDescription
-                label: Message when calendar is unavailable
+              - name: emptyTitle
+                label: Empty Title
+                type: string
+                required: true
+              - name: emptyDescription
+                label: Empty Description
                 type: text
+                required: true
+              - name: pastEmptyTitle
+                label: Past Empty Title
+                type: string
+                required: true
+              - name: pastEmptyDescription
+                label: Past Empty Description
+                type: string
+                required: true
+              - name: detailsLabel
+                label: Details Label
+                type: string
+                required: true
+              - name: flyerLabel
+                label: Flyer Label
+                type: string
+                required: true
+              - name: registerLabel
+                label: Register Label
+                type: string
+                required: true
+              - name: addCalendarLabel
+                label: Add Calendar Label
+                type: string
+                required: true
+              - name: cancelledLabel
+                label: Cancelled Label
+                type: string
                 required: true
           - name: dances
             label: Monthly Community Dances

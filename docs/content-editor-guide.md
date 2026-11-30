@@ -17,8 +17,8 @@ reordered and edited. Keep navigation labels and button text short.
 
 Use **Contact, links and site settings** for the public email, phone, social
 profiles, Stripe donation link, and search-result title and description. A blank
-Instagram link hides that icon. Leave the working Airtable and Brevo links alone
-unless those accounts provide replacement embed links.
+Instagram link hides that icon. Leave the working Brevo link alone unless that
+account provides a replacement embed link.
 
 The campaign goal is included in the page wording. When changing it, update
 the homepage, campaign page, and footer together so the amounts agree.
@@ -53,9 +53,35 @@ Disable **Show member on website** to hide a member. Save when finished.
 The section appears on About after the first visible member is added; it is hidden
 while the member list is empty. No placeholder people are published.
 
-## Events, Email, and Donations
+## Add and Update Events
 
-- Add, edit, and delete events and flyers in **Airtable**, as before.
+1. Open **Events** and choose **Add an event**, or select an existing event.
+2. Enter the title, date/start time, and venue/address. Times are Hot Springs'
+   Central time, including daylight saving time.
+3. Add an optional end date/time, admission information, description, and ticket link.
+4. Use **Flyer Image (optional)** to upload a JPG, PNG, or WebP flyer in the same form.
+5. Leave **Show event on website** enabled and save to publish.
+
+Events appear in date order at `/events`. Visitors can open the details, view the
+full flyer, and download a calendar reminder. No flyer is required. A blank end
+time means no end time is shown. An all-day event ignores times; its optional
+end date is the last day of the event.
+
+An 8.5-by-11-inch portrait flyer is a useful default, but square and landscape
+images also work. The website preserves the complete image without cropping.
+For clear text, upload a JPG or PNG around 1,275 by 1,650 pixels or larger.
+
+Past events automatically move to **Past events** without a staff update. If no end
+time is supplied, an event stays in Upcoming until the end of its Central-time day.
+Use **Mark event as cancelled** to display a cancellation, or disable **Show event
+on website** to hide it. Deleting an event removes its listing; delete an unused
+flyer separately only after checking that no other page uses it.
+
+Airtable is no longer connected. The old Airtable base was not deleted. There
+are no sample events on the live site; staff can add real events when ready.
+
+## Email and Donations
+
 - Manage subscribers and send campaigns in **Brevo**.
 - Manage donations, payouts, and receipts in **Stripe**.
 
@@ -82,7 +108,7 @@ Per-person restrictions require Pro and are not part of this setup.
 
 For independence from Garrett, AIM should designate its own long-term project
 manager with GitHub write access and keep organization-controlled recovery access
-to its domain, Airtable, Brevo, and Stripe. Do not share passwords between editors.
+to its domain, Brevo, and Stripe. Do not share passwords between editors.
 Inviting editors does not transfer domain or GitHub repository ownership.
 
 Routine updates no longer need a developer. Layout changes, new functionality,

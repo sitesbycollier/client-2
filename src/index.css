@@ -59,6 +59,9 @@
 }
 
 @layer utilities {
+  .event-details-dialog::backdrop {
+    background: rgb(0 0 0 / 65%);
+  }
   .font-heading {
     font-family: var(--font-heading);
   }

@@ -2,8 +2,8 @@
 
 The site has a curated photo gallery at `/gallery`.
 
-Airtable is for the events calendar and event flyer attachments. Do not use the
-events calendar base as the public photo gallery system.
+The photo gallery and event listings are separate Pages CMS collections.
+Event flyers are attached to events; gallery albums contain community photos.
 
 ## Current Photo Batches
 
@@ -31,8 +31,8 @@ publishing through `.github/workflows/publish.yml`.
 
 See [the staff guide](content-editor-guide.md) for the complete process.
 
-This is a staff editor, not an anonymous public submission service. Airtable
-continues to manage events and flyers separately. No Cloudinary account or paid
+This is a staff editor, not an anonymous public submission service. The **Events**
+collection manages events and flyers separately. No Cloudinary account or paid
 media service is required.
 
 ## Website Hooks

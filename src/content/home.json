@@ -74,7 +74,7 @@
     "admission": "$15 at the door · Heavy hors d'oeuvres served at every event",
     "calendar": {
       "title": "Find Your Next Dance",
-      "description": "Visit our calendar for upcoming dances, classes, and community events, including dates, locations, and event details.",
+      "description": "Browse upcoming dances, classes, and community events, including dates, locations, and event details.",
       "link": { "label": "See Upcoming Events", "url": "/events" }
     }
   },
