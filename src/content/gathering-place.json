@@ -1,0 +1,113 @@
+{
+  "hero": {
+    "eyebrow": "Hero Project \u00b7 Art in Motion",
+    "title": "The Gathering Place",
+    "description": "A permanent, welcoming destination where adults come together to learn, celebrate, create, connect, and thrive \u2014 strengthening the cultural, economic, and social fabric of Hot Springs and Garland County.",
+    "backgroundImage": "/assets/gathering-place/exterior-vision.jpg",
+    "button": {
+      "label": "Support the Capital Campaign",
+      "href": "/campaign"
+    }
+  },
+  "renderingLinkTitle": "View full-size rendering",
+  "renderingCaption": "Concept rendering",
+  "vision": {
+    "eyebrow": "Facility Vision",
+    "title": "A Welcoming Destination for the Entire Community",
+    "paragraphs": [
+      "The Gathering Place will be a place where adults feel genuinely welcome \u2014 to move their bodies, stretch their minds, express their creativity, deepen friendships, and engage with their community in ways that matter. It will be a destination built not around a single activity, but around a shared belief: that people flourish when they have meaningful places to gather.",
+      "Operated by Art in Motion, the facility will serve as a regional hub for adult wellness, lifelong learning, arts and cultural engagement, nonprofit collaboration, civic programming, and community celebration \u2014 with flexible space designed to serve the full range of human connection."
+    ],
+    "exterior": {
+      "src": "/assets/gathering-place/exterior-vision.jpg",
+      "title": "Exterior",
+      "alt": "Concept rendering of The Gathering Place exterior with stone facade, AIM signage, and covered entrances",
+      "linkLabel": "View full-size exterior rendering (opens in a new tab)",
+      "width": 2046,
+      "height": 961
+    },
+    "interiorTitle": "Inside The Gathering Place",
+    "interiorDescription": "A vision for the ballroom and bar room. These concept renderings illustrate the proposed spaces, rather than the facility as it exists today.",
+    "interiors": [
+      {
+        "src": "/assets/gathering-place/ballroom-vision.jpg",
+        "title": "Ballroom",
+        "alt": "Concept rendering of the ballroom with a large wood dance floor, stage, chandeliers, and banquet seating",
+        "linkLabel": "View full-size ballroom rendering (opens in a new tab)",
+        "width": 1920,
+        "height": 1088
+      },
+      {
+        "src": "/assets/gathering-place/bar-room-vision.jpg",
+        "title": "Bar Room",
+        "alt": "Concept rendering of the bar room with table seating, a bar counter, and an adjacent wood dance floor",
+        "linkLabel": "View full-size bar room rendering (opens in a new tab)",
+        "width": 2048,
+        "height": 1536
+      }
+    ]
+  },
+  "purpose": {
+    "eyebrow": "Facility Purpose",
+    "quote": "\u201cThe Gathering Place will be a welcoming destination where adults gather to learn, celebrate, create, connect, and thrive. As a center for wellness, arts, education, culture, and community engagement, The Gathering Place will strengthen quality of life, support local organizations, attract visitors, encourage investment, and serve as a lasting community asset for Hot Springs and Garland County.\u201d"
+  },
+  "programs": {
+    "eyebrow": "What Will Happen Here",
+    "title": "Program Pillars",
+    "description": "The Gathering Place will be home to five interconnected program areas \u2014 each one addressing a dimension of what it means to truly thrive: body, mind, spirit, creativity, and community.",
+    "pillars": [
+      {
+        "icon": "Heart",
+        "number": "01",
+        "title": "Wellness and Active Living",
+        "body": "Programs designed to promote physical health, mobility, balance, fitness, and healthy aging."
+      },
+      {
+        "icon": "Users",
+        "number": "02",
+        "title": "Arts and Cultural Engagement",
+        "body": "Experiences that encourage creativity, artistic expression, cultural appreciation, and community participation."
+      },
+      {
+        "icon": "BookOpen",
+        "number": "03",
+        "title": "Education and Lifelong Learning",
+        "body": "Classes, workshops, seminars, and learning opportunities that support personal and professional growth."
+      },
+      {
+        "icon": "Buildings",
+        "number": "04",
+        "title": "Community Connection",
+        "body": "Programs and events that strengthen relationships, reduce social isolation, and encourage civic participation."
+      },
+      {
+        "icon": "Handshake",
+        "number": "05",
+        "title": "Community Partnerships",
+        "body": "Collaborative initiatives that support nonprofits, community groups, educational institutions, businesses, and public organizations."
+      }
+    ],
+    "outcome": {
+      "eyebrow": "Long-Term Outcome",
+      "body": "A lasting destination where adults connect, learn, create, and belong \u2014 strengthening the cultural, economic, and social fabric of Hot Springs and Garland County for generations to come."
+    }
+  },
+  "serviceArea": {
+    "eyebrow": "Service Area",
+    "title": "Serving Hot Springs and Garland County, Arkansas",
+    "body": "Hot Springs has long been a place where people come in search of restoration, connection, and renewal. The Gathering Place will honor that legacy \u2014 creating a lasting, accessible destination where residents and visitors alike can find community, purpose, and belonging at the heart of the city."
+  },
+  "campaign": {
+    "eyebrow": "Capital Campaign",
+    "title": "Building a Place for Community",
+    "body": "We are raising $1,500,000 to acquire, restore, and sustain The Gathering Place. Every gift helps build something lasting for Hot Springs.",
+    "primaryButton": {
+      "label": "View the Campaign",
+      "href": "/campaign"
+    },
+    "secondaryButton": {
+      "label": "Get Involved",
+      "href": "/get-involved"
+    }
+  }
+}

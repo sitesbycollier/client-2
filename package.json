@@ -4,8 +4,15 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
+    "prepare:content": "node scripts/prepare-content.mjs",
+    "predev": "npm run prepare:content",
+    "pretest": "npm run prepare:content",
+    "pretypecheck": "npm run prepare:content",
+    "prebuild": "npm run prepare:content",
     "dev": "vite",
-    "build": "vite build && node scripts/add-legacy-asset-aliases.cjs",
+    "build": "node scripts/validate-content.mjs && vite build && node scripts/prepare-media.mjs && node scripts/add-legacy-asset-aliases.cjs",
+    "test": "node --test scripts/content.test.mjs",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "predeploy": "npm run build",
     "deploy": "gh-pages -d dist -a"
   },
@@ -27,7 +34,9 @@
     "@vitejs/plugin-react": "^4.3.1",
     "autoprefixer": "^10.4.20",
     "gh-pages": "^6.3.0",
+    "js-yaml": "^5.5.0",
     "postcss": "^8.4.45",
+    "sharp": "^0.35.6",
     "tailwindcss": "^3.4.11",
     "typescript": "^5.5.3",
     "vite": "^5.4.3"

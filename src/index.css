@@ -44,6 +44,7 @@
     font-family: var(--font-body);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    overflow-wrap: anywhere;
   }
   h1,
   h2,

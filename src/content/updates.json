@@ -1,0 +1,39 @@
+{
+  "hero": {
+    "eyebrow": "Stay Connected",
+    "title": "Get Art in Motion Event Updates",
+    "description": "Join the AIM email list for event reminders, program updates, and campaign news from Art in Motion in Hot Springs.",
+    "backgroundImage": "https://images.unsplash.com/photo-1511795409834-ef04bbd61622?w=1600&q=80"
+  },
+  "signup": {
+    "eyebrow": "Email List",
+    "title": "Hear About Upcoming Events",
+    "description": "Sign up to receive reminders and announcements from Art in Motion. AIM uses this list for event updates, program news, and capital campaign information.",
+    "iframeTitle": "Art in Motion email updates signup form"
+  },
+  "topics": [
+    {
+      "icon": "CalendarBlank",
+      "title": "Event Reminders",
+      "body": "Monthly dances, classes, fundraisers, and community gatherings."
+    },
+    {
+      "icon": "EnvelopeSimple",
+      "title": "Program News",
+      "body": "New opportunities to connect, learn, volunteer, and participate."
+    },
+    {
+      "icon": "Heart",
+      "title": "Campaign Updates",
+      "body": "Progress on The Gathering Place and ways to support AIM."
+    }
+  ],
+  "eventsButton": {
+    "label": "View Events",
+    "href": "/events"
+  },
+  "involvementButton": {
+    "label": "Get Involved",
+    "href": "/get-involved"
+  }
+}

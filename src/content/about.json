@@ -1,0 +1,85 @@
+{
+  "hero": {
+    "eyebrow": "About Art in Motion",
+    "title": "A Community Built on",
+    "highlightedTitle": "Wellness, Connection & Belonging",
+    "description": "Art in Motion is not a dance organization, a senior center, or an event company. We are a community-based nonprofit dedicated to helping adults connect, learn, engage, and thrive \u2014 and to building the kind of community where that is possible for everyone.",
+    "backgroundImage": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1600&q=80"
+  },
+  "mission": {
+    "eyebrow": "Mission Statement",
+    "heading": "Our Mission",
+    "body": "Art in Motion strengthens communities by creating opportunities for adults to connect, learn, engage, and thrive through wellness, arts, lifelong learning, and meaningful community experiences. Through innovative programming, strategic partnerships, and stewardship of The Gathering Place, we foster connection, enhance quality of life, and contribute to the long-term vitality of Hot Springs and Garland County."
+  },
+  "vision": {
+    "eyebrow": "Vision Statement",
+    "heading": "Our Vision",
+    "body": "To establish The Gathering Place as a premier community destination where adults come together to pursue wellness, creativity, education, social connection, and civic engagement while strengthening the cultural, economic, and social fabric of the region."
+  },
+  "purpose": {
+    "eyebrow": "Core Purpose",
+    "quote": "\u201cA lasting community asset \u2014 where adults connect, learn, create, and belong \u2014 that strengthens the cultural, economic, and social fabric of Hot Springs and Garland County for generations to come.\u201d"
+  },
+  "positioning": {
+    "eyebrow": "Who We Are",
+    "heading": "Organizational Positioning",
+    "paragraphs": [
+      "Art in Motion is a nonprofit organization dedicated to helping adults live healthier, more connected, more fulfilling lives \u2014 through wellness, arts, education, and community engagement. Through The Gathering Place, the organization is creating a sustainable community asset that serves as a hub for adult enrichment, cultural experiences, lifelong learning, nonprofit collaboration, special events, and civic connection.",
+      "By expanding access to meaningful experiences and deepening community participation, Art in Motion contributes to a healthier, more vibrant, and economically resilient Hot Springs region \u2014 one where adults can continue to grow, contribute, and belong.",
+      "Based in Hot Springs, Arkansas, AIM serves adults throughout Garland County with programs spanning wellness, arts and culture, lifelong learning, social connection, and civic engagement."
+    ],
+    "image": {
+      "src": "/assets/images/monthly.jpg",
+      "alt": "",
+      "caption": "Community in motion \u2014 monthly gathering"
+    }
+  },
+  "values": {
+    "eyebrow": "What Guides Us",
+    "heading": "Our Values",
+    "items": [
+      {
+        "icon": "users",
+        "title": "Community",
+        "body": "We believe meaningful relationships strengthen individuals and communities."
+      },
+      {
+        "icon": "heart",
+        "title": "Wellness",
+        "body": "We promote physical, emotional, and social well-being through active and healthy lifestyles."
+      },
+      {
+        "icon": "lightbulb",
+        "title": "Accessibility",
+        "body": "We strive to create welcoming opportunities that are inclusive and accessible to all."
+      },
+      {
+        "icon": "book-open",
+        "title": "Lifelong Learning",
+        "body": "We encourage curiosity, personal growth, and continuous learning."
+      },
+      {
+        "icon": "plant",
+        "title": "Stewardship",
+        "body": "We responsibly manage resources to maximize community impact and long-term sustainability."
+      },
+      {
+        "icon": "handshake",
+        "title": "Collaboration",
+        "body": "We build partnerships that strengthen our mission and expand opportunities for those we serve."
+      }
+    ]
+  },
+  "bottomCTA": {
+    "heading": "Ready to Learn More?",
+    "description": "Explore The Gathering Place \u2014 our hero capital project \u2014 or find out how you can get involved in the mission.",
+    "primary": {
+      "label": "The Gathering Place",
+      "to": "/gathering-place"
+    },
+    "secondary": {
+      "label": "Get Involved",
+      "to": "/get-involved"
+    }
+  }
+}

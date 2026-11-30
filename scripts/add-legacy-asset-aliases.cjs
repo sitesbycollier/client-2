@@ -7,6 +7,7 @@ const indexHtmlPath = path.join(distDir, "index.html");
 const fallbackHtmlPath = path.join(distDir, "404.html");
 
 const legacyJsFiles = [
+  "index-DpOhPoaC.js",
   "index-NcJra73t.js",
   "index-C9LirMQN.js",
   "index-BDOgtCeS.js",
@@ -15,6 +16,7 @@ const legacyJsFiles = [
 ];
 
 const legacyCssFiles = [
+  "index-C35UDWHA.css",
   "index-BXXio4p8.css",
   "index-DO7YvYWK.css",
   "index-ClD3yTEf.css",

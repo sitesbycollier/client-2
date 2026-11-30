@@ -17,30 +17,27 @@ Each album has:
 - `full`: web-sized images for the click-through viewer
 - `thumb`: smaller images for the gallery grid
 
-The page data is in `src/data/gallery.ts`.
+Album content is in `src/content/albums/*.json` and edited through **Gallery
+albums** in Pages CMS. `src/data/gallery.ts` loads that content automatically.
 
-## Recommended Hands-Off Future Workflow
+## Current Hands-Off Workflow
 
-Use Cloudinary or another media-library service for public gallery submissions.
-Keep event data and event flyers in Airtable.
+Use the free Pages CMS editor to create albums, select or upload multiple photos,
+and save. Staff can also reorder or hide albums and add optional captions.
+Uploads live in `public/assets/uploads`; production builds resize them and generate
+640px thumbnails automatically. Saving content on `main` triggers checked
+publishing through `.github/workflows/publish.yml`.
 
-Recommended Cloudinary setup:
+See [the staff guide](content-editor-guide.md) for the complete process.
 
-- Create an AIM Cloudinary account or product environment.
-- Create one folder for public submissions, such as `aim/submissions`.
-- Create a restricted unsigned upload preset for the website upload flow.
-- Restrict allowed formats to common images, such as `jpg`, `jpeg`, `png`, and
-  `webp`.
-- Route uploads into a review folder first.
-- Have one organization person approve/move selected photos into a public
-  gallery folder.
-
-This gives AIM a shareable upload path without giving the public access to the
-website repo or the events Airtable base.
+This is a staff editor, not an anonymous public submission service. Airtable
+continues to manage events and flyers separately. No Cloudinary account or paid
+media service is required.
 
 ## Website Hooks
 
-The gallery page supports optional generic links:
+Shared site settings in Pages CMS include optional external submission/gallery
+links. Existing environment overrides remain supported:
 
 - `VITE_GALLERY_UPLOAD_URL`: public photo upload link
 - `VITE_GALLERY_EMBED_URL`: optional public gallery embed URL

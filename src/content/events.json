@@ -1,0 +1,68 @@
+{
+  "hero": {
+    "eyebrow": "Programs & Events",
+    "title": "Art in Motion Programs and Events",
+    "description": "Explore AIM's upcoming calendar, monthly community dances, and program pillars hosted by Art in Motion in Hot Springs.",
+    "backgroundImage": "https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=1600&q=80"
+  },
+  "calendar": {
+    "eyebrow": "Calendar",
+    "title": "Upcoming Events",
+    "signupLabel": "Get Event Updates",
+    "iframeTitle": "Art in Motion events calendar",
+    "fallbackTitle": "Events Calendar Coming Soon",
+    "fallbackDescription": "The Airtable events calendar is ready to connect once the public calendar view embed URL is added to the site build settings."
+  },
+  "dances": {
+    "eyebrow": "Current Programming",
+    "title": "Monthly Community Dances",
+    "description": "AIM's flagship program is open to all adults, with no dance experience required. These twice-monthly gatherings are joyful, welcoming, and community-centered.",
+    "schedule": [
+      {
+        "day": "2nd Sunday",
+        "time": "3:00 - 5:30 pm"
+      },
+      {
+        "day": "4th Thursday",
+        "time": "6:30 - 9:00 pm"
+      }
+    ],
+    "admission": "$15 at the door \u00a0\u00b7\u00a0 Heavy hors d'oeuvres served at every event",
+    "image": {
+      "src": "/assets/images/monthly-3.jpg",
+      "alt": ""
+    }
+  },
+  "programs": {
+    "eyebrow": "What We Do",
+    "title": "Program Pillars",
+    "description": "AIM brings together wellness, arts, lifelong learning, community connection, and partnerships so adults have more ways to connect, learn, engage, and thrive.",
+    "pillars": [
+      {
+        "icon": "Heart",
+        "title": "Wellness and Active Living",
+        "body": "Dance classes, wellness workshops, balance, mobility, fitness, and active aging programs."
+      },
+      {
+        "icon": "MusicNote",
+        "title": "Arts and Cultural Engagement",
+        "body": "Creative expression, cultural events, performances, and community-centered arts experiences."
+      },
+      {
+        "icon": "BookOpen",
+        "title": "Education and Lifelong Learning",
+        "body": "Workshops, classes, seminars, speakers, and skill-building opportunities for adults."
+      },
+      {
+        "icon": "Users",
+        "title": "Community Connection",
+        "body": "Monthly dances, gatherings, volunteer opportunities, and events that help people belong."
+      },
+      {
+        "icon": "Handshake",
+        "title": "Community Partnerships",
+        "body": "Collaborations with nonprofits, businesses, schools, civic groups, and local organizations."
+      }
+    ]
+  }
+}

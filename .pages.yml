@@ -1,0 +1,1934 @@
+# AIM content editor. Content saves on main publish automatically after checks.
+media:
+  input: public/assets/uploads
+  output: /assets/uploads
+  extensions:
+    - jpg
+    - jpeg
+    - png
+    - webp
+  rename: random
+content:
+  - name: settings
+    label: Contact, links and site settings
+    type: file
+    path: src/content/settings.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: email
+        label: Contact email
+        type: string
+        required: true
+      - name: phone
+        label: Contact phone (including area code)
+        type: string
+        required: true
+      - name: facebookUrl
+        label: Facebook page link
+        type: string
+        required: false
+      - name: instagramUrl
+        label: Instagram profile link (optional)
+        type: string
+        required: false
+      - name: donateUrl
+        label: Stripe donation link
+        type: string
+        required: true
+      - name: airtableEventsUrl
+        label: Airtable calendar embed link
+        type: string
+        required: true
+      - name: brevoFormUrl
+        label: Brevo signup form embed link
+        type: string
+        required: true
+      - name: galleryUploadUrl
+        label: External photo submission link (optional)
+        type: string
+        required: false
+      - name: galleryEmbedUrl
+        label: External community gallery embed (optional)
+        type: string
+        required: false
+      - name: siteTitle
+        label: Website title in browser and search results
+        type: string
+        required: true
+      - name: metaDescription
+        label: Website description in search results
+        type: text
+        required: true
+  - name: albums
+    label: Gallery albums
+    type: collection
+    path: src/content/albums
+    format: json
+    filename: "{primary}.json"
+    subfolders: false
+    view:
+      primary: title
+      fields:
+        - title
+        - date
+        - published
+        - order
+      default:
+        sort: order
+        order: asc
+    fields:
+      - name: title
+        label: Album name
+        type: string
+        required: true
+      - name: date
+        label: Event date (for example August 27, 2026)
+        type: string
+        required: false
+      - name: description
+        label: Album introduction
+        type: text
+      - name: cover
+        label: Album cover (optional; defaults to first photo)
+        type: image
+        options:
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+      - name: order
+        label: Display order (smaller first)
+        type: number
+        default: 0
+      - name: published
+        label: Show album on website
+        type: boolean
+        default: true
+      - name: images
+        label: Album photos
+        type: image
+        options:
+          multiple: true
+          unique: true
+          extensions:
+            - jpg
+            - jpeg
+            - png
+            - webp
+        description: Select or upload multiple photos. Rearrange them here; save the album to publish.
+      - name: captions
+        label: Photo captions (optional)
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{caption}"
+        fields:
+          - name: image
+            label: Photo
+            type: image
+            required: true
+            options:
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+          - name: caption
+            label: Caption and image description
+            type: text
+            required: true
+  - name: board
+    label: Board members / Meet the Team
+    type: file
+    path: src/content/board.json
+    format: json
+    operations:
+      create: false
+      delete: false
+    fields:
+      - name: heading
+        label: Section heading
+        type: string
+        required: true
+      - name: description
+        label: Section introduction (optional)
+        type: text
+      - name: members
+        label: Board members
+        type: object
+        list:
+          collapsible:
+            collapsed: true
+            summary: "{name} - {role}"
+        fields:
+          - name: name
+            label: Name
+            type: string
+            required: true
+          - name: role
+            label: Board position
+            type: string
+            required: true
+          - name: bio
+            label: Biography (optional)
+            type: text
+          - name: photo
+            label: Portrait (optional)
+            type: image
+            options:
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+          - name: order
+            label: Display order (smaller first)
+            type: number
+          - name: published
+            label: Show member on website
+            type: boolean
+            default: true
+  - name: pages
+    label: Page wording and images
+    type: group
+    items:
+      - name: home
+        label: Home Page
+        type: file
+        path: src/content/home.json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: hero
+            label: Opening Banner
+            type: object
+            fields:
+              - name: backgroundImage
+                label: Background Image
+                type: image
+                options:
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+              - name: location
+                label: Location and Organization Type
+                type: string
+              - name: heading
+                label: Main Heading
+                type: object
+                fields:
+                  - name: firstLine
+                    label: First Line
+                    type: string
+                  - name: highlight
+                    label: Highlighted Word
+                    type: string
+                  - name: ending
+                    label: Text After Highlight
+                    type: string
+              - name: description
+                label: Introduction
+                type: text
+              - name: region
+                label: Service Area
+                type: string
+              - name: primaryLink
+                label: Project Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Link Destination
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+              - name: campaignLink
+                label: Campaign Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text and Goal Amount
+                    type: string
+                  - name: url
+                    label: Link Destination
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+          - name: pillars
+            label: Mission Pillars
+            type: object
+            list: true
+            fields:
+              - name: icon
+                label: Icon
+                type: select
+                options:
+                  values:
+                    - value: wellness
+                      label: Heart - Wellness
+                    - value: arts
+                      label: Music Note - Arts
+                    - value: education
+                      label: Book - Education
+                    - value: community
+                      label: People - Community
+                    - value: partnerships
+                      label: Handshake - Partnerships
+              - name: label
+                label: Pillar Name
+                type: string
+          - name: about
+            label: About AIM
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: title
+                label: Heading
+                type: string
+              - name: introduction
+                label: Introduction with Emphasis
+                type: object
+                fields:
+                  - name: beforeEmphasis
+                    label: Text Before Italics
+                    type: text
+                  - name: emphasis
+                    label: Italicized Text
+                    type: string
+                  - name: afterEmphasis
+                    label: Text After Italics
+                    type: text
+              - name: belief
+                label: Community Belief Paragraph
+                type: text
+              - name: missionLink
+                label: Mission Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Link Destination
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+              - name: eventsLink
+                label: Events Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Link Destination
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+              - name: image
+                label: Community Photo
+                type: object
+                fields:
+                  - name: src
+                    label: Photo
+                    type: image
+                    options:
+                      extensions:
+                        - jpg
+                        - jpeg
+                        - png
+                        - webp
+                  - name: alt
+                    label: Image Description for Screen Readers
+                    type: string
+                  - name: caption
+                    label: Photo Caption
+                    type: string
+              - name: location
+                label: Photo Location Badge
+                type: string
+          - name: mission
+            label: Mission Statement
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: quote
+                label: Mission Statement Including Quotation Marks
+                type: text
+              - name: link
+                label: Full Story Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Link Destination
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+          - name: gatheringPlace
+            label: The Gathering Place Feature
+            type: object
+            fields:
+              - name: image
+                label: Exterior Concept Image
+                type: object
+                fields:
+                  - name: src
+                    label: Concept Image
+                    type: image
+                    options:
+                      extensions:
+                        - jpg
+                        - jpeg
+                        - png
+                        - webp
+                  - name: alt
+                    label: Image Description for Screen Readers
+                    type: string
+                  - name: caption
+                    label: Image Caption
+                    type: string
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: title
+                label: Project Heading
+                type: string
+              - name: description
+                label: Project Introduction
+                type: text
+              - name: programming
+                label: Facility Programming Paragraph
+                type: text
+              - name: goalLabel
+                label: Campaign Goal Label
+                type: string
+              - name: goalAmount
+                label: Campaign Goal Display Amount
+                type: string
+                description: Preserved display value pending shared campaign settings integration.
+              - name: projectLink
+                label: Project Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Link Destination
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+              - name: campaignLink
+                label: Campaign Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Link Destination
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+          - name: dances
+            label: Community Dances
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: title
+                label: Heading
+                type: string
+              - name: description
+                label: Dance Introduction
+                type: text
+              - name: schedule
+                label: Regular Dance Schedule
+                type: object
+                list: true
+                fields:
+                  - name: day
+                    label: Recurring Day
+                    type: string
+                  - name: time
+                    label: Time Range
+                    type: string
+              - name: admission
+                label: Admission and Refreshments
+                type: text
+              - name: calendar
+                label: Calendar Invitation
+                type: object
+                fields:
+                  - name: title
+                    label: Heading
+                    type: string
+                  - name: description
+                    label: Calendar Description
+                    type: text
+                  - name: link
+                    label: Calendar Button
+                    type: object
+                    fields:
+                      - name: label
+                        label: Button Text
+                        type: string
+                      - name: url
+                        label: Link Destination
+                        type: string
+                        description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+          - name: values
+            label: Our Values
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: title
+                label: Heading
+                type: string
+              - name: items
+                label: Values
+                type: object
+                list: true
+                fields:
+                  - name: label
+                    label: Value Name
+                    type: string
+                  - name: sub
+                    label: Value Description
+                    type: text
+              - name: link
+                label: About Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Link Destination
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+          - name: callsToAction
+            label: Closing Invitations
+            type: object
+            fields:
+              - name: attend
+                label: Attend a Dance
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Section Label
+                    type: string
+                  - name: title
+                    label: Heading
+                    type: string
+                  - name: description
+                    label: Invitation and Admission
+                    type: text
+                  - name: link
+                    label: Schedule Button
+                    type: object
+                    fields:
+                      - name: label
+                        label: Button Text
+                        type: string
+                      - name: url
+                        label: Link Destination
+                        type: string
+                        description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+              - name: donate
+                label: Support the Campaign
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Section Label
+                    type: string
+                  - name: title
+                    label: Heading
+                    type: string
+                  - name: description
+                    label: Donation Invitation
+                    type: text
+                  - name: buttonLabel
+                    label: Donation Button Text
+                    type: string
+              - name: connect
+                label: Get Involved
+                type: object
+                fields:
+                  - name: eyebrow
+                    label: Section Label
+                    type: string
+                  - name: title
+                    label: Heading
+                    type: string
+                  - name: description
+                    label: Connection Invitation
+                    type: text
+                  - name: link
+                    label: Get Involved Button
+                    type: object
+                    fields:
+                      - name: label
+                        label: Button Text
+                        type: string
+                      - name: url
+                        label: Link Destination
+                        type: string
+                        description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+        format: json
+      - name: about
+        label: About AIM
+        type: file
+        path: src/content/about.json
+        format: json
+        fields:
+          - name: hero
+            label: Page Introduction
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small Heading
+                type: string
+              - name: title
+                label: Main Heading
+                type: string
+              - name: highlightedTitle
+                label: Highlighted Heading Line
+                type: string
+              - name: description
+                label: Introduction
+                type: text
+              - name: backgroundImage
+                label: Background Photo
+                type: image
+                options:
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+          - name: mission
+            label: Our Mission
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small Heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: body
+                label: Mission Statement
+                type: text
+          - name: vision
+            label: Our Vision
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small Heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: body
+                label: Vision Statement
+                type: text
+          - name: purpose
+            label: Core Purpose
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small Heading
+                type: string
+              - name: quote
+                label: Purpose Quotation
+                type: text
+          - name: positioning
+            label: Who We Are
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small Heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: paragraphs
+                label: Story Paragraphs
+                type: text
+                list: true
+                required: true
+              - name: image
+                label: Community Photo
+                type: object
+                fields:
+                  - name: src
+                    label: Photo
+                    type: image
+                    options:
+                      extensions:
+                        - jpg
+                        - jpeg
+                        - png
+                        - webp
+                  - name: alt
+                    label: Photo Description for Screen Readers
+                    type: string
+                  - name: caption
+                    label: Photo Caption
+                    type: string
+          - name: values
+            label: Our Values
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small Heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: items
+                label: Values
+                type: object
+                list: true
+                required: true
+                fields:
+                  - name: icon
+                    label: Icon
+                    type: select
+                    options:
+                      values:
+                        - value: users
+                          label: Community
+                        - value: heart
+                          label: Heart
+                        - value: lightbulb
+                          label: Light Bulb
+                        - value: book-open
+                          label: Open Book
+                        - value: plant
+                          label: Plant
+                        - value: handshake
+                          label: Handshake
+                  - name: title
+                    label: Value Name
+                    type: string
+                  - name: body
+                    label: Description
+                    type: text
+          - name: bottomCTA
+            label: Closing Invitation
+            type: object
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+              - name: description
+                label: Description
+                type: text
+              - name: primary
+                label: The Gathering Place Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: to
+                    label: Page Address
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+              - name: secondary
+                label: Get Involved Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: to
+                    label: Page Address
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+        operations:
+          create: false
+          delete: false
+      - name: gathering-place
+        label: The Gathering Place
+        type: file
+        path: src/content/gathering-place.json
+        format: json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: hero
+            label: Page Banner
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Page title
+                type: string
+                required: true
+              - name: description
+                label: Introduction
+                type: text
+                required: true
+              - name: backgroundImage
+                label: Banner image
+                type: image
+                required: true
+                options:
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+              - name: button
+                label: Campaign button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link destination
+                    type: string
+                    required: true
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+          - name: renderingLinkTitle
+            label: Full-size rendering tooltip
+            type: string
+            required: true
+          - name: renderingCaption
+            label: Rendering caption
+            type: string
+            required: true
+          - name: vision
+            label: Facility Vision
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: paragraphs
+                label: Introduction paragraphs
+                type: text
+                required: true
+                list:
+                  min: 1
+              - name: exterior
+                label: Exterior Rendering
+                type: object
+                required: true
+                fields:
+                  - name: src
+                    label: Rendering image
+                    type: image
+                    required: true
+                    options:
+                      extensions:
+                        - jpg
+                        - jpeg
+                        - png
+                        - webp
+                  - name: title
+                    label: Rendering title
+                    type: string
+                    required: true
+                  - name: alt
+                    label: Image description
+                    type: text
+                    required: true
+                  - name: linkLabel
+                    label: Full-size link accessibility label
+                    type: string
+                    required: true
+                  - name: width
+                    label: Original image width
+                    type: number
+                    required: true
+                  - name: height
+                    label: Original image height
+                    type: number
+                    required: true
+              - name: interiorTitle
+                label: Interior section heading
+                type: string
+                required: true
+              - name: interiorDescription
+                label: Interior introduction
+                type: text
+                required: true
+              - name: interiors
+                label: Interior Renderings
+                type: object
+                required: true
+                list:
+                  min: 1
+                fields:
+                  - name: src
+                    label: Rendering image
+                    type: image
+                    required: true
+                    options:
+                      extensions:
+                        - jpg
+                        - jpeg
+                        - png
+                        - webp
+                  - name: title
+                    label: Rendering title
+                    type: string
+                    required: true
+                  - name: alt
+                    label: Image description
+                    type: text
+                    required: true
+                  - name: linkLabel
+                    label: Full-size link accessibility label
+                    type: string
+                    required: true
+                  - name: width
+                    label: Original image width
+                    type: number
+                    required: true
+                  - name: height
+                    label: Original image height
+                    type: number
+                    required: true
+          - name: purpose
+            label: Facility Purpose
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: quote
+                label: Purpose statement (including quotation marks)
+                type: text
+                required: true
+          - name: programs
+            label: Program Pillars
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: description
+                label: Introduction
+                type: text
+                required: true
+              - name: pillars
+                label: Programs
+                type: object
+                required: true
+                list:
+                  min: 1
+                fields:
+                  - name: icon
+                    label: Icon
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - value: Heart
+                          label: Heart
+                        - value: Users
+                          label: People
+                        - value: BookOpen
+                          label: Open book
+                        - value: Buildings
+                          label: Buildings
+                        - value: Handshake
+                          label: Handshake
+                  - name: number
+                    label: Display number
+                    type: string
+                    required: true
+                  - name: title
+                    label: Program name
+                    type: string
+                    required: true
+                  - name: body
+                    label: Program description
+                    type: text
+                    required: true
+              - name: outcome
+                label: Long-Term Outcome
+                type: object
+                required: true
+                fields:
+                  - name: eyebrow
+                    label: Small heading
+                    type: string
+                    required: true
+                  - name: body
+                    label: Outcome statement
+                    type: text
+                    required: true
+          - name: serviceArea
+            label: Service Area
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: body
+                label: Description
+                type: text
+                required: true
+          - name: campaign
+            label: Capital Campaign
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: body
+                label: Campaign description
+                type: text
+                required: true
+              - name: primaryButton
+                label: Campaign button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link destination
+                    type: string
+                    required: true
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+              - name: secondaryButton
+                label: Get involved button
+                type: object
+                required: true
+                fields:
+                  - name: label
+                    label: Button text
+                    type: string
+                    required: true
+                  - name: href
+                    label: Link destination
+                    type: string
+                    required: true
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+      - name: events
+        label: Programs & Events
+        type: file
+        path: src/content/events.json
+        format: json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: hero
+            label: Page Banner
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Page title
+                type: string
+                required: true
+              - name: description
+                label: Introduction
+                type: text
+                required: true
+              - name: backgroundImage
+                label: Banner image
+                type: image
+                required: true
+                options:
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+          - name: calendar
+            label: Events Calendar
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: signupLabel
+                label: Email signup button text
+                type: string
+                required: true
+              - name: iframeTitle
+                label: Calendar accessibility title
+                type: string
+                required: true
+              - name: fallbackTitle
+                label: Heading when calendar is unavailable
+                type: string
+                required: true
+              - name: fallbackDescription
+                label: Message when calendar is unavailable
+                type: text
+                required: true
+          - name: dances
+            label: Monthly Community Dances
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: description
+                label: Introduction
+                type: text
+                required: true
+              - name: schedule
+                label: Dance Schedule
+                type: object
+                required: true
+                list:
+                  min: 1
+                fields:
+                  - name: day
+                    label: Day
+                    type: string
+                    required: true
+                  - name: time
+                    label: Time
+                    type: string
+                    required: true
+              - name: admission
+                label: Admission and refreshments
+                type: text
+                required: true
+              - name: image
+                label: Dance Image
+                type: object
+                required: true
+                fields:
+                  - name: src
+                    label: Photo
+                    type: image
+                    required: true
+                    options:
+                      extensions:
+                        - jpg
+                        - jpeg
+                        - png
+                        - webp
+                  - name: alt
+                    label: Image description
+                    type: text
+                    required: false
+                    description: Leave blank when the photo is decorative.
+          - name: programs
+            label: Program Pillars
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: description
+                label: Introduction
+                type: text
+                required: true
+              - name: pillars
+                label: Programs
+                type: object
+                required: true
+                list:
+                  min: 1
+                fields:
+                  - name: icon
+                    label: Icon
+                    type: select
+                    required: true
+                    options:
+                      values:
+                        - value: Heart
+                          label: Heart
+                        - value: MusicNote
+                          label: Music note
+                        - value: BookOpen
+                          label: Open book
+                        - value: Users
+                          label: People
+                        - value: Handshake
+                          label: Handshake
+                  - name: title
+                    label: Program name
+                    type: string
+                    required: true
+                  - name: body
+                    label: Program description
+                    type: text
+                    required: true
+      - name: campaign
+        label: Capital Campaign Page
+        type: file
+        path: src/content/campaign.json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: hero
+            label: Opening Banner
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: title
+                label: Main Heading
+                type: string
+              - name: description
+                label: Campaign Introduction
+                type: text
+              - name: backgroundImage
+                label: Background Image
+                type: image
+                options:
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+              - name: goalLabel
+                label: Campaign Goal Label
+                type: string
+              - name: goalAmount
+                label: Campaign Goal Display Amount
+                type: string
+                description: Preserved display value pending shared campaign settings integration.
+          - name: caseForSupport
+            label: Case for Support
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: title
+                label: Heading
+                type: string
+              - name: paragraphs
+                label: Support Paragraphs
+                type: text
+                list: true
+              - name: image
+                label: Ballroom Concept Image
+                type: object
+                fields:
+                  - name: src
+                    label: Concept Image
+                    type: image
+                    options:
+                      extensions:
+                        - jpg
+                        - jpeg
+                        - png
+                        - webp
+                  - name: alt
+                    label: Image Description for Screen Readers
+                    type: string
+                  - name: caption
+                    label: Image Caption
+                    type: string
+          - name: missionSupport
+            label: Ways to Support the Mission
+            type: object
+            fields:
+              - name: title
+                label: Heading
+                type: string
+              - name: donate
+                label: Donation Invitation
+                type: object
+                fields:
+                  - name: title
+                    label: Heading
+                    type: string
+                  - name: beforeLink
+                    label: Text Before Donation Link
+                    type: text
+                  - name: linkLabel
+                    label: Donation Link Text
+                    type: string
+                  - name: afterLink
+                    label: Text After Donation Link Including Goal
+                    type: text
+              - name: share
+                label: Sharing Invitation
+                type: object
+                fields:
+                  - name: title
+                    label: Heading
+                    type: string
+                  - name: description
+                    label: Sharing Description
+                    type: text
+          - name: priorities
+            label: Campaign Priorities
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: title
+                label: Heading
+                type: string
+              - name: items
+                label: Funding Priorities
+                type: string
+                list: true
+          - name: impact
+            label: Community Impact
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: title
+                label: Heading
+                type: string
+              - name: items
+                label: Expected Outcomes
+                type: object
+                list: true
+                fields:
+                  - name: icon
+                    label: Icon
+                    type: select
+                    options:
+                      values:
+                        - value: access
+                          label: People - Access
+                        - value: hub
+                          label: Buildings - Community Hub
+                        - value: partnerships
+                          label: Handshake - Partnerships
+                        - value: aging
+                          label: Rising Trend - Healthy Aging
+                        - value: economy
+                          label: Wrench - Economic Activity
+                        - value: asset
+                          label: Checkmark - Lasting Asset
+                  - name: title
+                    label: Outcome Heading
+                    type: string
+                  - name: body
+                    label: Outcome Description
+                    type: text
+          - name: vision
+            label: Campaign Vision
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: quote
+                label: Vision Statement Including Quotation Marks
+                type: text
+          - name: donation
+            label: Closing Donation Invitation
+            type: object
+            fields:
+              - name: eyebrow
+                label: Section Label
+                type: string
+              - name: title
+                label: Heading
+                type: string
+              - name: description
+                label: Thank You Message
+                type: text
+              - name: buttonLabel
+                label: Donation Button Text
+                type: string
+              - name: projectLink
+                label: Project Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: url
+                    label: Link Destination
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+        format: json
+      - name: get-involved
+        label: Get Involved and Contact
+        type: file
+        path: src/content/get-involved.json
+        format: json
+        fields:
+          - name: hero
+            label: Page Introduction
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small Heading
+                type: string
+              - name: title
+                label: Main Heading
+                type: string
+              - name: description
+                label: Introduction
+                type: text
+              - name: backgroundImage
+                label: Background Photo
+                type: image
+                options:
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+          - name: ways
+            label: Ways to Help
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small Heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: items
+                label: Ways to Get Involved
+                type: object
+                list: true
+                required: true
+                fields:
+                  - name: icon
+                    label: Icon
+                    type: select
+                    options:
+                      values:
+                        - value: heart
+                          label: Heart
+                        - value: calendar
+                          label: Calendar
+                        - value: users
+                          label: Community
+                        - value: handshake
+                          label: Handshake
+                        - value: buildings
+                          label: Buildings
+                        - value: envelope
+                          label: Email
+                  - name: title
+                    label: Title
+                    type: string
+                  - name: subtitle
+                    label: Short Subtitle
+                    type: string
+                  - name: body
+                    label: Description
+                    type: text
+                  - name: cta
+                    label: Button Text
+                    type: string
+                  - name: to
+                    label: Link Address
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+                  - name: useDonationLink
+                    label: Use the Site Donation Link
+                    type: boolean
+                    default: false
+                    description: >-
+                      When enabled, the shared site donation link is used, including any configured override.
+                      Otherwise, the link address above is used.
+          - name: contact
+            label: Contact Section
+            type: object
+            fields:
+              - name: eyebrow
+                label: Small Heading
+                type: string
+              - name: heading
+                label: Heading
+                type: string
+              - name: description
+                label: Introduction
+                type: text
+              - name: emailList
+                label: Email List Invitation
+                type: object
+                fields:
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: description
+                    label: Description
+                    type: text
+                  - name: buttonLabel
+                    label: Button Text
+                    type: string
+                  - name: to
+                    label: Signup Page Address
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+              - name: direct
+                label: Direct Contact Details
+                type: object
+                fields:
+                  - name: heading
+                    label: Heading
+                    type: string
+                  - name: description
+                    label: Description
+                    type: text
+                  - name: emailLabel
+                    label: Email Button Text
+                    type: string
+                  - name: phoneLabel
+                    label: Call Button Text
+                    type: string
+          - name: bottomCTA
+            label: Closing Invitation
+            type: object
+            fields:
+              - name: heading
+                label: Heading
+                type: string
+              - name: description
+                label: Description
+                type: text
+              - name: primary
+                label: About AIM Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: to
+                    label: Page Address
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+              - name: secondary
+                label: Capital Campaign Button
+                type: object
+                fields:
+                  - name: label
+                    label: Button Text
+                    type: string
+                  - name: to
+                    label: Page Address
+                    type: string
+                    description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+        operations:
+          create: false
+          delete: false
+      - name: gallery-page
+        label: Gallery page wording
+        type: file
+        path: src/content/gallery-page.json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: gallery
+            label: Gallery
+            type: text
+            required: true
+          - name: communityPhotos
+            label: Community Photos
+            type: text
+            required: true
+          - name: aLookInsideArtInMotionDances
+            label: A look inside Art in Motion dances, gatherings, and community moments in Hot Springs.
+            type: text
+            required: true
+          - name: photoAlbums
+            label: Photo Albums
+            type: text
+            required: true
+          - name: recentAIMMoments
+            label: Recent AIM Moments
+            type: text
+            required: true
+          - name: submitPhotos
+            label: Submit Photos
+            type: text
+            required: true
+          - name: viewEvents
+            label: "View Events "
+            type: text
+            required: true
+          - name: photos
+            label: photos
+            type: text
+            required: true
+          - name: photos2
+            label: photos
+            type: text
+            required: true
+          - name: communityUploads
+            label: Community Uploads
+            type: text
+            required: true
+          - name: sharedPhotoSubmissions
+            label: Shared Photo Submissions
+            type: text
+            required: true
+          - name: artInMotionCommunityGallerySubmissions
+            label: Art in Motion community gallery submissions
+            type: text
+            required: true
+          - name: backgroundImage
+            label: Page banner image (optional)
+            type: image
+            options:
+              extensions:
+                - jpg
+                - jpeg
+                - png
+                - webp
+        format: json
+      - name: updates
+        label: Email Updates
+        type: file
+        path: src/content/updates.json
+        format: json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: hero
+            label: Page Banner
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Page title
+                type: string
+                required: true
+              - name: description
+                label: Introduction
+                type: text
+                required: true
+              - name: backgroundImage
+                label: Banner image
+                type: image
+                required: true
+                options:
+                  extensions:
+                    - jpg
+                    - jpeg
+                    - png
+                    - webp
+          - name: signup
+            label: Email Signup
+            type: object
+            required: true
+            fields:
+              - name: eyebrow
+                label: Small heading
+                type: string
+                required: true
+              - name: title
+                label: Heading
+                type: string
+                required: true
+              - name: description
+                label: Introduction
+                type: text
+                required: true
+              - name: iframeTitle
+                label: Signup form accessibility title
+                type: string
+                required: true
+          - name: topics
+            label: Update Topics
+            type: object
+            required: true
+            list:
+              min: 1
+            fields:
+              - name: icon
+                label: Icon
+                type: select
+                required: true
+                options:
+                  values:
+                    - value: CalendarBlank
+                      label: Calendar
+                    - value: EnvelopeSimple
+                      label: Envelope
+                    - value: Heart
+                      label: Heart
+              - name: title
+                label: Topic name
+                type: string
+                required: true
+              - name: body
+                label: Topic description
+                type: text
+                required: true
+          - name: eventsButton
+            label: View events button
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Button text
+                type: string
+                required: true
+              - name: href
+                label: Link destination
+                type: string
+                required: true
+                description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+          - name: involvementButton
+            label: Get involved button
+            type: object
+            required: true
+            fields:
+              - name: label
+                label: Button text
+                type: string
+                required: true
+              - name: href
+                label: Link destination
+                type: string
+                required: true
+                description: "Use an existing page path, such as /events, a #section, or a complete https:// link."
+      - name: header
+        label: Header and navigation
+        type: file
+        path: src/content/header.json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: about
+            label: About
+            type: string
+            required: true
+          - name: programsEvents
+            label: Programs & Events
+            type: string
+            required: true
+          - name: gallery
+            label: Gallery
+            type: string
+            required: true
+          - name: theGatheringPlace
+            label: The Gathering Place
+            type: string
+            required: true
+          - name: capitalCampaign
+            label: Capital Campaign
+            type: string
+            required: true
+          - name: artInMotion
+            label: Art in Motion
+            type: text
+            required: true
+          - name: hotSpringsARNonprofit
+            label: "Hot Springs, AR \_·\_ Nonprofit"
+            type: text
+            required: true
+          - name: donate
+            label: Donate
+            type: text
+            required: true
+          - name: getInvolved
+            label: Get Involved
+            type: text
+            required: true
+          - name: getInvolved2
+            label: Get Involved
+            type: text
+            required: true
+          - name: donate2
+            label: Donate
+            type: text
+            required: true
+        format: json
+      - name: footer
+        label: Footer
+        type: file
+        path: src/content/footer.json
+        operations:
+          create: false
+          delete: false
+        fields:
+          - name: aboutAIM
+            label: About AIM
+            type: string
+            required: true
+          - name: programsEvents
+            label: Programs & Events
+            type: string
+            required: true
+          - name: gallery
+            label: Gallery
+            type: string
+            required: true
+          - name: getEventUpdates
+            label: Get Event Updates
+            type: string
+            required: true
+          - name: theGatheringPlace
+            label: The Gathering Place
+            type: string
+            required: true
+          - name: capitalCampaign
+            label: Capital Campaign
+            type: string
+            required: true
+          - name: getInvolved
+            label: Get Involved
+            type: string
+            required: true
+          - name: nonprofitOrganization
+            label: Nonprofit Organization
+            type: text
+            required: true
+          - name: artInMotion
+            label: Art in Motion
+            type: text
+            required: true
+          - name: hotSpringsGarlandCountyAR
+            label: Hot Springs & Garland County, AR
+            type: text
+            required: true
+          - name: improvingQualityOfLifeForAdultsThrough
+            label: Improving quality of life for adults through wellness, arts, education, social connec
+            type: text
+            required: true
+          - name: heroProject
+            label: Hero Project
+            type: text
+            required: true
+          - name: theGatheringPlace2
+            label: The Gathering Place
+            type: text
+            required: true
+          - name: capitalCampaign1500000Goal
+            label: "Capital Campaign \_·\_ $1,500,000 Goal"
+            type: text
+            required: true
+          - name: navigate
+            label: Navigate
+            type: text
+            required: true
+          - name: contact
+            label: Contact
+            type: text
+            required: true
+          - name: hotSpringsArkansas
+            label: Hot Springs, Arkansas
+            type: text
+            required: true
+          - name: monthlyDances
+            label: Monthly Dances
+            type: text
+            required: true
+          - name: text2ndSunday300530Pm
+            label: "2nd Sunday \_·\_ 3:00 – 5:30 pm"
+            type: text
+            required: true
+          - name: text4thThursday630900Pm
+            label: "4th Thursday \_·\_ 6:30 – 9:00 pm"
+            type: text
+            required: true
+          - name: text15AtTheDoorHorsDOeuvres
+            label: "$15 at the door \_·\_ Hors d'oeuvres served"
+            type: text
+            required: true
+          - name: image
+            label: "© "
+            type: text
+            required: true
+          - name: artInMotionAllRightsReserved501
+            label: "Art in Motion. All rights reserved. \_·\_ 501(c)(3) Nonprofit Organization"
+            type: text
+            required: true
+          - name: servingHotSpringsGarlandCounty
+            label: Serving Hot Springs & Garland County
+            type: text
+            required: true
+          - name: image2
+            label: ·
+            type: text
+            required: true
+          - name: builtBySitesByCollier
+            label: Built by Sites By Collier
+            type: text
+            required: true
+        format: json

@@ -1,0 +1,97 @@
+{
+  "hero": {
+    "eyebrow": "Take Action",
+    "title": "Get Involved with Art in Motion",
+    "description": "There are many ways to join us \u2014 donate, volunteer, attend a dance, partner with us, or simply stay connected. Every act of support helps build a community where adults can connect, learn, celebrate, and belong.",
+    "backgroundImage": "https://c.animaapp.com/mq5kpwlakJjW7m/img/generated-image-1781223746614.png"
+  },
+  "ways": {
+    "eyebrow": "Ways to Engage",
+    "heading": "How You Can Help",
+    "items": [
+      {
+        "icon": "heart",
+        "title": "Donate",
+        "subtitle": "Support the Capital Campaign",
+        "body": "Your gift helps build The Gathering Place \u2014 a permanent home for community programming, arts, wellness, and celebration in Hot Springs. Every dollar moves us closer to $1,500,000.",
+        "cta": "Donate Now",
+        "to": "https://donate.stripe.com/8x24gz6HB01ofuvdfieIw00",
+        "useDonationLink": true
+      },
+      {
+        "icon": "calendar",
+        "title": "Attend a Dance",
+        "subtitle": "Join us monthly",
+        "body": "Come as you are. No experience required. Our monthly community dances are open to everyone \u2014 just $15 at the door, with heavy hors d'oeuvres served at every event.",
+        "cta": "See the Schedule",
+        "to": "/events",
+        "useDonationLink": false
+      },
+      {
+        "icon": "users",
+        "title": "Volunteer",
+        "subtitle": "Give your time",
+        "body": "Art in Motion is powered by community. Whether you can help at events, support outreach, or bring a skill to share, there's a meaningful role for you.",
+        "cta": "Connect with Us",
+        "to": "#contact",
+        "useDonationLink": false
+      },
+      {
+        "icon": "handshake",
+        "title": "Partner with AIM",
+        "subtitle": "Organizational collaboration",
+        "body": "Are you a nonprofit, business, educational institution, or civic organization? We welcome partnerships that expand opportunities and strengthen our shared community.",
+        "cta": "Explore Partnership",
+        "to": "#contact",
+        "useDonationLink": false
+      },
+      {
+        "icon": "buildings",
+        "title": "Support The Gathering Place",
+        "subtitle": "Name a space \u00b7 Legacy gifts \u00b7 Grants",
+        "body": "Interested in a naming opportunity, a major gift, a planned gift, or a foundation grant? Contact us to learn how your investment can be recognized and sustained.",
+        "cta": "Campaign Details",
+        "to": "/campaign",
+        "useDonationLink": false
+      },
+      {
+        "icon": "envelope",
+        "title": "Stay Connected",
+        "subtitle": "Updates, events, and news",
+        "body": "Sign up to receive Art in Motion news, event reminders, and campaign updates delivered to your inbox. Be the first to hear about new programs and milestones.",
+        "cta": "Sign Up for Updates",
+        "to": "/updates",
+        "useDonationLink": false
+      }
+    ]
+  },
+  "contact": {
+    "eyebrow": "Reach Out",
+    "heading": "Contact Art in Motion",
+    "description": "Have a question, want to volunteer, or ready to support the campaign? We would love to hear from you.",
+    "emailList": {
+      "heading": "Join the AIM Email List",
+      "description": "Receive event reminders, program updates, and campaign news by email.",
+      "buttonLabel": "Sign Up for Updates",
+      "to": "/updates"
+    },
+    "direct": {
+      "heading": "Contact AIM Directly",
+      "description": "For questions, volunteering, partnerships, or giving, reach us by email or phone.",
+      "emailLabel": "Email AIM",
+      "phoneLabel": "Call AIM"
+    }
+  },
+  "bottomCTA": {
+    "heading": "Want to Learn More First?",
+    "description": "Explore our mission, programs, and The Gathering Place capital campaign \u2014 and see the full picture of what Art in Motion is building for Hot Springs.",
+    "primary": {
+      "label": "About AIM",
+      "to": "/about"
+    },
+    "secondary": {
+      "label": "Capital Campaign",
+      "to": "/campaign"
+    }
+  }
+}

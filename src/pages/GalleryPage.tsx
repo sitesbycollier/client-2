@@ -1,9 +1,11 @@
+import { galleryPageContent as content } from "@/data/.cms-content";
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import PageHero from "@/components/PageHero";
 import { Button } from "@/components/ui/button";
 import { galleryAlbums } from "@/data/gallery";
 import type { GalleryPhoto } from "@/data/gallery";
+import { galleryUploadUrl, galleryEmbedUrl } from "@/data/externalLinks";
 import {
   ArrowRight,
   CalendarBlank,
@@ -13,9 +15,6 @@ import {
   UploadSimple,
   X,
 } from "@phosphor-icons/react";
-
-const galleryUploadUrl = import.meta.env.VITE_GALLERY_UPLOAD_URL || "";
-const galleryEmbedUrl = import.meta.env.VITE_GALLERY_EMBED_URL || "";
 
 export default function GalleryPage() {
   const photos = useMemo(
@@ -44,7 +43,9 @@ export default function GalleryPage() {
       }
       if (event.key === "ArrowLeft") {
         setActiveIndex((current) =>
-          current === null ? current : (current - 1 + photos.length) % photos.length,
+          current === null
+            ? current
+            : (current - 1 + photos.length) % photos.length,
         );
       }
       if (event.key === "ArrowRight") {
@@ -65,7 +66,9 @@ export default function GalleryPage() {
 
   const goToPrevious = () => {
     setActiveIndex((current) =>
-      current === null ? current : (current - 1 + photos.length) % photos.length,
+      current === null
+        ? current
+        : (current - 1 + photos.length) % photos.length,
     );
   };
 
@@ -78,28 +81,36 @@ export default function GalleryPage() {
   return (
     <div className="bg-white">
       <PageHero
-        eyebrow="Gallery"
-        title="Community Photos"
-        description="A look inside Art in Motion dances, gatherings, and community moments in Hot Springs."
-        backgroundImage={galleryAlbums[0]?.cover || "/assets/images/monthly-3.jpg"}
+        eyebrow={content.gallery}
+        title={content.communityPhotos}
+        description={content.aLookInsideArtInMotionDances}
+        backgroundImage={
+          content.backgroundImage ||
+          galleryAlbums[0]?.cover ||
+          "/assets/images/monthly-3.jpg"
+        }
       />
 
       <section className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 py-16">
         <div className="flex flex-col lg:flex-row lg:items-end lg:justify-between gap-5 mb-10">
           <div>
             <p className="text-xs uppercase tracking-widest text-primary mb-3 font-sans">
-              Photo Albums
+              {content.photoAlbums}
             </p>
             <h2 className="font-heading text-3xl md:text-4xl text-foreground leading-tight">
-              Recent AIM Moments
+              {content.recentAIMMoments}
             </h2>
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             {galleryUploadUrl ? (
-              <a href={galleryUploadUrl} target="_blank" rel="noopener noreferrer">
+              <a
+                href={galleryUploadUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 <Button className="bg-primary text-white hover:bg-primary/90 rounded-sm font-sans flex items-center gap-2">
                   <UploadSimple size={16} weight="duotone" />
-                  Submit Photos
+                  {content.submitPhotos}
                 </Button>
               </a>
             ) : null}
@@ -108,7 +119,8 @@ export default function GalleryPage() {
                 variant="outline"
                 className="rounded-sm font-sans border-primary text-primary hover:bg-primary hover:text-white transition-colors flex items-center gap-2"
               >
-                View Events <ArrowRight size={14} weight="bold" />
+                {content.viewEvents}
+                <ArrowRight size={14} weight="bold" />
               </Button>
             </Link>
           </div>
@@ -140,7 +152,7 @@ export default function GalleryPage() {
                   </p>
                 </div>
                 <div className="text-xs uppercase tracking-widest text-primary font-sans whitespace-nowrap pt-1">
-                  {album.photos.length} photos
+                  {album.photos.length} {content.photos}
                 </div>
               </div>
             </a>
@@ -164,7 +176,7 @@ export default function GalleryPage() {
                 </div>
                 <div className="flex items-center gap-2 text-sm text-muted-foreground font-sans">
                   <Images size={17} weight="duotone" className="text-primary" />
-                  {album.photos.length} photos
+                  {album.photos.length} {content.photos2}
                 </div>
               </div>
 
@@ -195,15 +207,15 @@ export default function GalleryPage() {
           <div className="max-w-7xl mx-auto px-4 md:px-8 lg:px-16 py-16">
             <div className="mb-8">
               <p className="text-xs uppercase tracking-widest text-primary mb-3 font-sans">
-                Community Uploads
+                {content.communityUploads}
               </p>
               <h2 className="font-heading text-3xl text-foreground leading-tight">
-                Shared Photo Submissions
+                {content.sharedPhotoSubmissions}
               </h2>
             </div>
             <div className="border border-border bg-white shadow-sm overflow-hidden">
               <iframe
-                title="Art in Motion community gallery submissions"
+                title={content.artInMotionCommunityGallerySubmissions}
                 src={galleryEmbedUrl}
                 className="w-full min-h-[760px]"
                 frameBorder="0"
@@ -252,6 +264,11 @@ export default function GalleryPage() {
               <p className="text-sm text-white/60 font-sans">
                 {activePhoto.albumDate}
               </p>
+              {activePhoto.caption && (
+                <p className="text-sm text-white/80 font-sans mt-2">
+                  {activePhoto.caption}
+                </p>
+              )}
             </figcaption>
           </figure>
 

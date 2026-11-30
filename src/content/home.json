@@ -1,0 +1,114 @@
+{
+  "hero": {
+    "backgroundImage": "https://c.animaapp.com/mq5kpwlakJjW7m/img/generated-image-1781223616856.png",
+    "location": "Hot Springs, Arkansas · Community Nonprofit",
+    "heading": {
+      "firstLine": "Connect. Learn.",
+      "highlight": "Thrive.",
+      "ending": "Together."
+    },
+    "description": "Art in Motion is a nonprofit organization dedicated to helping adults live fuller, healthier, more connected lives — through wellness, arts, lifelong learning, and meaningful community experiences.",
+    "region": "Hot Springs & Garland County, AR",
+    "primaryLink": {
+      "label": "The Gathering Place",
+      "url": "/gathering-place"
+    },
+    "campaignLink": { "label": "$1.5M Capital Campaign", "url": "/campaign" }
+  },
+  "pillars": [
+    { "icon": "wellness", "label": "Wellness & Active Living" },
+    { "icon": "arts", "label": "Arts & Cultural Engagement" },
+    { "icon": "education", "label": "Education & Lifelong Learning" },
+    { "icon": "community", "label": "Community Connection" },
+    { "icon": "partnerships", "label": "Community Partnerships" }
+  ],
+  "about": {
+    "eyebrow": "What is AIM?",
+    "title": "A Nonprofit Built for Community",
+    "introduction": {
+      "beforeEmphasis": "Art in Motion is",
+      "emphasis": "not",
+      "afterEmphasis": "a dance organization, a senior center, or an event company. We are a community-based nonprofit dedicated to helping adults connect, learn, engage, and thrive — through wellness, arts, education, recreation, and social connection."
+    },
+    "belief": "Everything we do — from our monthly community dances to The Gathering Place capital campaign — flows from one belief: that when people have meaningful places to gather, learn, create, and belong, entire communities grow stronger.",
+    "missionLink": { "label": "Our Mission & Story", "url": "/about" },
+    "eventsLink": { "label": "Programs & Events", "url": "/events" },
+    "image": {
+      "src": "/assets/images/home-group.jpg",
+      "alt": "",
+      "caption": "Movement & Joy — Art in Motion"
+    },
+    "location": "Hot Springs, AR"
+  },
+  "mission": {
+    "eyebrow": "Mission Statement",
+    "quote": "“Art in Motion strengthens communities by creating opportunities for adults to connect, learn, engage, and thrive through wellness, arts, lifelong learning, and meaningful community experiences. Through innovative programming, strategic partnerships, and stewardship of The Gathering Place, we foster connection and contribute to the long-term vitality of Hot Springs and Garland County.”",
+    "link": { "label": "Read our full story", "url": "/about" }
+  },
+  "gatheringPlace": {
+    "image": {
+      "src": "/assets/gathering-place/exterior-vision.jpg",
+      "alt": "Concept rendering of The Gathering Place exterior with AIM signage and covered entrances",
+      "caption": "The Gathering Place - exterior concept rendering"
+    },
+    "eyebrow": "Hero Project",
+    "title": "The Gathering Place",
+    "description": "A permanent, welcoming destination where adults gather to learn, celebrate, create, connect, and thrive. The Gathering Place will strengthen the cultural, economic, and social fabric of the region — serving Hot Springs and Garland County for generations.",
+    "programming": "Operated by Art in Motion, the facility will provide flexible space for wellness programs, lifelong learning, arts and cultural experiences, nonprofit partnerships, special events, and civic engagement that together build a more vibrant, resilient community.",
+    "goalLabel": "Capital Campaign Goal",
+    "goalAmount": "$1,500,000",
+    "projectLink": {
+      "label": "Learn About the Project",
+      "url": "/gathering-place"
+    },
+    "campaignLink": { "label": "View the Campaign", "url": "/campaign" }
+  },
+  "dances": {
+    "eyebrow": "Current Programming",
+    "title": "Monthly Community Dances",
+    "description": "Our regular community dances are open to everyone — no experience required. Every event features heavy hors d'oeuvres and a welcoming atmosphere where neighbors become friends. Come move, connect, and belong.",
+    "schedule": [
+      { "day": "2nd Sunday", "time": "3:00 – 5:30 pm" },
+      { "day": "4th Thursday", "time": "6:30 – 9:00 pm" }
+    ],
+    "admission": "$15 at the door · Heavy hors d'oeuvres served at every event",
+    "calendar": {
+      "title": "Find Your Next Dance",
+      "description": "Visit our calendar for upcoming dances, classes, and community events, including dates, locations, and event details.",
+      "link": { "label": "See Upcoming Events", "url": "/events" }
+    }
+  },
+  "values": {
+    "eyebrow": "What Guides Us",
+    "title": "Our Values",
+    "items": [
+      { "label": "Community", "sub": "Relationships strengthen us" },
+      { "label": "Wellness", "sub": "Body, mind & spirit" },
+      { "label": "Accessibility", "sub": "Welcoming to all" },
+      { "label": "Lifelong Learning", "sub": "Curiosity & growth" },
+      { "label": "Stewardship", "sub": "Responsible impact" },
+      { "label": "Collaboration", "sub": "Better together" }
+    ],
+    "link": { "label": "About Art in Motion", "url": "/about" }
+  },
+  "callsToAction": {
+    "attend": {
+      "eyebrow": "Attend",
+      "title": "Join a Community Dance",
+      "description": "Monthly gatherings open to all. $15 at the door.",
+      "link": { "label": "See Schedule", "url": "/events" }
+    },
+    "donate": {
+      "eyebrow": "Donate",
+      "title": "Support the Capital Campaign",
+      "description": "Help us build The Gathering Place for Hot Springs.",
+      "buttonLabel": "Donate Now"
+    },
+    "connect": {
+      "eyebrow": "Connect",
+      "title": "Get Involved with AIM",
+      "description": "Volunteer, partner, or stay connected with our work.",
+      "link": { "label": "Get Involved", "url": "/get-involved" }
+    }
+  }
+}

@@ -1,0 +1,103 @@
+{
+  "hero": {
+    "eyebrow": "Capital Campaign · Art in Motion",
+    "title": "Building a Place for Community",
+    "description": "Help AIM (Art in Motion) at The Gathering Place create a permanent, welcoming place for connection, learning, creating, and thriving - where community is built to last.",
+    "backgroundImage": "/assets/gathering-place/ballroom-vision.jpg",
+    "goalLabel": "Campaign Goal",
+    "goalAmount": "$1,500,000"
+  },
+  "caseForSupport": {
+    "eyebrow": "Case for Support",
+    "title": "Bringing Together Wellness, Arts, Lifelong Learning, and Community Connection",
+    "paragraphs": [
+      "AIM (Art in Motion) at The Gathering Place knows that every community needs places where people are expected, welcomed, and encouraged to take part. AIM will improve quality of life for participants through wellness, arts, education, social connection, and community engagement.",
+      "We know that change starts with people like you. Every act of kindness and every dollar brings us closer to achieving our mission.",
+      "Together, we can create the programs and offerings needed to provide a permanent, welcoming place for connection, learning, creating, and thriving - where community is built to last."
+    ],
+    "image": {
+      "src": "/assets/gathering-place/ballroom-vision.jpg",
+      "alt": "Concept rendering of The Gathering Place ballroom with dance floor, stage, and banquet seating",
+      "caption": "The Gathering Place - ballroom concept rendering"
+    }
+  },
+  "missionSupport": {
+    "title": "How You Can Help Power Our Mission",
+    "donate": {
+      "title": "Donate",
+      "beforeLink": "Every dollar counts.",
+      "linkLabel": "Contribute now",
+      "afterLink": "to help us reach our $1.5 million goal."
+    },
+    "share": {
+      "title": "Share",
+      "description": "Share our campaign with your friends, family, and colleagues in person and on social media. Your advocacy can amplify our impact and help us create a sustainable community asset for generations to come."
+    }
+  },
+  "priorities": {
+    "eyebrow": "Where Funds Go",
+    "title": "Campaign Priorities",
+    "items": [
+      "Facility Acquisition",
+      "Building Renovation and Restoration",
+      "Accessibility Improvements",
+      "Safety and Infrastructure Upgrades",
+      "HVAC, Electrical, Plumbing, and Facility Systems",
+      "Program and Event Space Enhancements",
+      "Technology and Audio-Visual Improvements",
+      "Furniture, Fixtures, and Equipment",
+      "Community Programming Development",
+      "Operating Sustainability and Reserve Funds"
+    ]
+  },
+  "impact": {
+    "eyebrow": "Expected Outcomes",
+    "title": "Community Impact",
+    "items": [
+      {
+        "icon": "access",
+        "title": "Expand Access",
+        "body": "Increase access to wellness, educational, and arts opportunities for adults throughout Garland County."
+      },
+      {
+        "icon": "hub",
+        "title": "Community Hub",
+        "body": "Expand community gathering and engagement opportunities — creating a permanent home for shared experiences."
+      },
+      {
+        "icon": "partnerships",
+        "title": "Strengthen Partnerships",
+        "body": "Strengthen partnerships among nonprofits, businesses, and community organizations."
+      },
+      {
+        "icon": "aging",
+        "title": "Healthy Aging",
+        "body": "Reduce social isolation and promote healthy aging through regular programming and events."
+      },
+      {
+        "icon": "economy",
+        "title": "Economic Activity",
+        "body": "Support local economic activity through events, programming, visitation, and employment."
+      },
+      {
+        "icon": "asset",
+        "title": "Lasting Asset",
+        "body": "Create a sustainable community asset serving residents throughout Garland County for generations."
+      }
+    ]
+  },
+  "vision": {
+    "eyebrow": "Campaign Vision",
+    "quote": "“The Gathering Place will be a welcoming destination where adults gather to learn, celebrate, create, connect, and thrive. As a center for wellness, arts, education, culture, and community engagement, The Gathering Place will strengthen the cultural, economic, and social fabric of the region — supporting local organizations, attracting visitors, encouraging investment, and serving as a lasting asset for Hot Springs and Garland County.”"
+  },
+  "donation": {
+    "eyebrow": "Make a Difference",
+    "title": "Support the Campaign Today",
+    "description": "Thank you for supporting our mission. We are grateful for your support and the invaluable impact it makes for those we serve.",
+    "buttonLabel": "Donate Now",
+    "projectLink": {
+      "label": "Learn About the Project",
+      "url": "/gathering-place"
+    }
+  }
+}

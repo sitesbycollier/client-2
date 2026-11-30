@@ -1,3 +1,4 @@
+import { headerContent as content } from "@/data/.cms-content";
 import { useState } from "react";
 import { NavLink, Link } from "react-router-dom";
 import { Button } from "@/components/ui/button";
@@ -5,11 +6,11 @@ import { donateUrl } from "@/data/externalLinks";
 import { List, X } from "@phosphor-icons/react";
 
 const navLinks = [
-  { label: "About", to: "/about" },
-  { label: "Programs & Events", to: "/events" },
-  { label: "Gallery", to: "/gallery" },
-  { label: "The Gathering Place", to: "/gathering-place" },
-  { label: "Capital Campaign", to: "/campaign" },
+  { label: content.about, to: "/about" },
+  { label: content.programsEvents, to: "/events" },
+  { label: content.gallery, to: "/gallery" },
+  { label: content.theGatheringPlace, to: "/gathering-place" },
+  { label: content.capitalCampaign, to: "/campaign" },
 ];
 
 export default function Header() {
@@ -25,16 +26,16 @@ export default function Header() {
             className="flex-shrink-0 flex flex-col leading-none focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 rounded-sm"
           >
             <span className="font-heading text-xl md:text-2xl tracking-tight text-foreground leading-tight">
-              Art in Motion
+              {content.artInMotion}
             </span>
             <span className="text-[10px] uppercase tracking-[0.15em] text-muted-foreground leading-tight font-sans">
-              Hot Springs, AR &nbsp;·&nbsp; Nonprofit
+              {content.hotSpringsARNonprofit}
             </span>
           </Link>
 
           {/* Desktop nav */}
           <nav
-            className="hidden lg:flex items-center gap-0.5 flex-1 justify-center"
+            className="hidden xl:flex items-center gap-0.5 flex-1 justify-center min-w-0"
             aria-label="Primary navigation"
           >
             {navLinks.map((link) => (
@@ -55,7 +56,7 @@ export default function Header() {
           </nav>
 
           {/* Desktop CTAs */}
-          <div className="hidden lg:flex items-center gap-3 flex-shrink-0">
+          <div className="hidden xl:flex items-center gap-3 flex-shrink-0">
             <Button
               asChild
               variant="outline"
@@ -63,7 +64,7 @@ export default function Header() {
               className="rounded-sm text-xs tracking-wide border-primary text-primary hover:bg-primary hover:text-white transition-colors duration-200"
             >
               <a href={donateUrl} target="_blank" rel="noopener noreferrer">
-                Donate
+                {content.donate}
               </a>
             </Button>
             <Link to="/get-involved">
@@ -71,19 +72,19 @@ export default function Header() {
                 size="sm"
                 className="rounded-sm text-xs tracking-wide bg-primary text-white hover:bg-primary/90 transition-colors duration-200"
               >
-                Get Involved
+                {content.getInvolved}
               </Button>
             </Link>
           </div>
 
           {/* Mobile hamburger */}
-          <div className="flex lg:hidden items-center gap-2">
+          <div className="flex xl:hidden items-center gap-2">
             <Link to="/get-involved">
               <Button
                 size="sm"
                 className="rounded-sm text-xs tracking-wide bg-primary text-white hover:bg-primary/90"
               >
-                Get Involved
+                {content.getInvolved2}
               </Button>
             </Link>
             <button
@@ -104,7 +105,7 @@ export default function Header() {
 
       {/* Mobile nav dropdown */}
       {mobileNavOpen && (
-        <div className="lg:hidden bg-white border-t border-border shadow-lg">
+        <div className="xl:hidden bg-white border-t border-border shadow-lg">
           <nav
             className="max-w-7xl mx-auto px-4 py-3 flex flex-col"
             aria-label="Mobile navigation"
@@ -138,7 +139,7 @@ export default function Header() {
                   rel="noopener noreferrer"
                   onClick={() => setMobileNavOpen(false)}
                 >
-                  Donate
+                  {content.donate2}
                 </a>
               </Button>
             </div>
