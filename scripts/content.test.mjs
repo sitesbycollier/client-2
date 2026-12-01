@@ -317,7 +317,13 @@ test("cleared optional fields and empty lists have stable content types and defa
   );
 });
 
-test("deleting every album still allows publishing", () => {
+test("deleting every album still allows publishing with other collection entries", () => {
+  const expectedFiles = validateContent(root, config)
+    .map((file) => path.relative(root, file))
+    .filter(
+      (file) =>
+        !file.startsWith(`src${path.sep}content${path.sep}albums${path.sep}`),
+    );
   const temporary = fs.mkdtempSync(
     path.join(os.tmpdir(), "aim-empty-gallery-"),
   );
@@ -337,10 +343,29 @@ test("deleting every album still allows publishing", () => {
       path.join(temporary, "public"),
       "dir",
     );
-    assert.equal(
-      validateContent(temporary, config).length,
-      contentEntries(config.content).filter((entry) => entry.type === "file")
-        .length,
+    const fixture = path.join(
+      "src",
+      "content",
+      "event-list",
+      "_publishing-regression.json",
+    );
+    fs.mkdirSync(path.dirname(path.join(temporary, fixture)), {
+      recursive: true,
+    });
+    fs.writeFileSync(
+      path.join(temporary, fixture),
+      JSON.stringify({
+        title: "Publishing regression fixture",
+        start: "2099-12-01T18:00",
+        location: "Test venue",
+        published: false,
+      }),
+    );
+    assert.deepEqual(
+      validateContent(temporary, config)
+        .map((file) => path.relative(temporary, file))
+        .sort(),
+      [...new Set([...expectedFiles, fixture])].sort(),
     );
   } finally {
     fs.rmSync(temporary, { recursive: true, force: true });
