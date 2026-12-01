@@ -1,4 +1,21 @@
 {
   "heading": "Meet the Team",
-  "description": "Meet the people helping Art in Motion build community."
+  "description": "Meet the AIM - Art in Motion team, who founded, created and developed our non profit 501(c)(3).  The additional information and additional board members will be added very soon.  Thank you for your patience.  ",
+  "members": [
+    {
+      "name": "Donna Brinkley",
+      "role": "President",
+      "published": true
+    },
+    {
+      "name": "Bill Brinkley",
+      "role": "Vice President",
+      "published": true
+    },
+    {
+      "name": "Jama Wegeng Lopez",
+      "role": "Chief Advisory Officer",
+      "published": true
+    }
+  ]
 }
