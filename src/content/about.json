@@ -1,37 +1,34 @@
 {
   "hero": {
-    "eyebrow": "About Art in Motion",
-    "title": "A Community Built on",
-    "highlightedTitle": "Wellness, Connection & Belonging",
-    "description": "Art in Motion is not a dance organization, a senior center, or an event company. We are a community-based nonprofit dedicated to helping adults connect, learn, engage, and thrive \u2014 and to building the kind of community where that is possible for everyone.",
-    "backgroundImage": "https://images.unsplash.com/photo-1511632765486-a01980e01a18?w=1600&q=80"
+    "eyebrow": "AIM-Art In Motion ",
+    "title": "Bringing together the community to encourage enhance music, dance and other forms of art, wellness, and connection",
+    "highlightedTitle": "Creating opportunities for Education & Learning, Dance, Movement, Wellness, Connection and Belonging",
+    "description": "The AIM team knows that every community needs a place where people are expected, welcomed and encouraged to take part.  AIM will provide quality of life for participants. ART IN MOTION is not just a dance organization, a live music venue, a senior center, or an event center. We are a community-based nonprofit 501(c)(3), dedicated to helping adults connect, learn, engage, and thrive — and to building the kind of community where that is possible for everyone. "
   },
   "mission": {
     "eyebrow": "Mission Statement",
     "heading": "Our Mission",
-    "body": "Art in Motion strengthens communities by creating opportunities for adults to connect, learn, engage, and thrive through wellness, arts, lifelong learning, and meaningful community experiences. Through innovative programming, strategic partnerships, and stewardship of The Gathering Place, we foster connection, enhance quality of life, and contribute to the long-term vitality of Hot Springs and Garland County."
+    "body": "Art in Motion strengthens communities by creating opportunities for adults to connect, learn, engage, and thrive through wellness, arts, lifelong learning, and meaningful community experiences. Through the innovative programs offered and programs detailed below in our vision statement, through strategic partnerships, and stewardship of The Gathering Place, we foster connection, enhance quality of life, and contribute to the long-term vitality of Hot Springs and Garland County."
   },
   "vision": {
     "eyebrow": "Vision Statement",
     "heading": "Our Vision",
-    "body": "To establish The Gathering Place as a premier community destination where adults come together to pursue wellness, creativity, education, social connection, and civic engagement while strengthening the cultural, economic, and social fabric of the region."
+    "body": "To establish The Gathering Place as a premier community destination where adults come together to pursue wellness, creativity, music and dance, education, social connection, and civic engagement while strengthening the cultural, economic, and social fabric of the region.  Our proposed programs include Ballroom Dance and Social Dance, Line Dancing....including lessons, Chair Yoga for Seniors, Mahjong, Bingo, and other senior, veteran and community activities.  Our Lunch and Learn gatherings will involve community professionals, who will educate us on subjects of concern, such as Alzheimer's Disease, Parkinson's Disease, Diabetes, the importance and benefits of music and dance as well as the connection between Music and the Brain, movement and music in daily well being.  We will offer wedding receptions, graduation, birthday, anniversary and other desired celebrations, recitals, dance competitions, live jazz and other music.    "
   },
   "purpose": {
     "eyebrow": "Core Purpose",
-    "quote": "\u201cA lasting community asset \u2014 where adults connect, learn, create, and belong \u2014 that strengthens the cultural, economic, and social fabric of Hot Springs and Garland County for generations to come.\u201d"
+    "quote": "“A lasting community asset — where our community can connect, learn, create, thrive and belong; —  an asset that strengthens the cultural, economic, and social fabric of Hot Springs and Garland County for generations to come.”"
   },
   "positioning": {
     "eyebrow": "Who We Are",
     "heading": "Organizational Positioning",
     "paragraphs": [
-      "Art in Motion is a nonprofit organization dedicated to helping adults live healthier, more connected, more fulfilling lives \u2014 through wellness, arts, education, and community engagement. Through The Gathering Place, the organization is creating a sustainable community asset that serves as a hub for adult enrichment, cultural experiences, lifelong learning, nonprofit collaboration, special events, and civic connection.",
-      "By expanding access to meaningful experiences and deepening community participation, Art in Motion contributes to a healthier, more vibrant, and economically resilient Hot Springs region \u2014 one where adults can continue to grow, contribute, and belong.",
+      "Art in Motion is a nonprofit organization dedicated to helping adults live healthier, more connected, more fulfilling lives — through wellness, arts, education, and community engagement. Through The Gathering Place, the organization is creating a sustainable community asset that serves as a hub for adult enrichment, cultural experiences, lifelong learning, nonprofit collaboration, special events, and civic connection.",
+      "By expanding access to meaningful experiences and deepening community participation, Art in Motion contributes to a healthier, more vibrant, and economically resilient Hot Springs region — one where adults can continue to participate in valuable programs of the arts, wellness and connection as they grow, contribute, and belong.",
       "Based in Hot Springs, Arkansas, AIM serves adults throughout Garland County with programs spanning wellness, arts and culture, lifelong learning, social connection, and civic engagement."
     ],
     "image": {
-      "src": "/assets/images/monthly.jpg",
-      "alt": "",
-      "caption": "Community in motion \u2014 monthly gathering"
+      "caption": "Community in motion — regularly scheduled activites "
     }
   },
   "values": {
@@ -41,27 +38,27 @@
       {
         "icon": "users",
         "title": "Community",
-        "body": "We believe meaningful relationships strengthen individuals and communities."
+        "body": "We believe encouragement, participation in meaningful programs that support overall health, wellness, music and dance, that arts, education and knowledge, expand quality of life and longevity.  This builds supportive and positive relationships, strengthens individuals and communities."
       },
       {
         "icon": "heart",
-        "title": "Wellness",
-        "body": "We promote physical, emotional, and social well-being through active and healthy lifestyles."
+        "title": "Music, Arts,Wellness and Connection",
+        "body": "We promote physical, emotional, and social well-being through dance education, instruction and music and the brain daily well care, senior programs, bingo, mahjong, lunch and learn workshops and other activities that promote healthy lifestyles."
       },
       {
         "icon": "lightbulb",
         "title": "Accessibility",
-        "body": "We strive to create welcoming opportunities that are inclusive and accessible to all."
+        "body": "We strive to create welcoming opportunities that are inclusive, beneficial and accessible to all."
       },
       {
         "icon": "book-open",
         "title": "Lifelong Learning",
-        "body": "We encourage curiosity, personal growth, and continuous learning."
+        "body": "We encourage music and the arts, curiosity, personal growth, education, health and wellness, and continuous learning."
       },
       {
         "icon": "plant",
         "title": "Stewardship",
-        "body": "We responsibly manage resources to maximize community impact and long-term sustainability."
+        "body": "We responsibly manage resources to maximize community impact and long-term sustainability, while following all guidelines, mandates and requirements as noted in all IRS local, state and federal guidelines as well as The Secretary of State guidelines for a Non Profit 501(c)(3) corporation, in the State of Arkansas."
       },
       {
         "icon": "handshake",
@@ -72,7 +69,7 @@
   },
   "bottomCTA": {
     "heading": "Ready to Learn More?",
-    "description": "Explore The Gathering Place \u2014 our hero capital project \u2014 or find out how you can get involved in the mission.",
+    "description": "Explore The Gathering Place — our hero capital project — learn how you can get involved in the mission.  We know that change starts with people like you.  Every act of kindness and every dollar brings us closer to achieving our mission and goal.  \nAIM needs a facility that can welcome people safely and comfortably. The proposed property offers 27,000 square feet of usable space; the potential is substantial, and so are the improvements needed to put it to work.  \nA new roof, exterior improvements, heating and air conditioning, and plumbing are among the major needs.  Improvements to entrances and sheltered drop off, restroom upgrades, interior spaces, a catering kitchen, performer support areas, lighting and security are all needed.  Reconfiguring existing rooms would create the ballroom, furnishings and sound equipment.  The proposed 70-by-45 foot ballroom dance floor is central to that ambition in order for us to meet the minimum requirements to host area, regional and national ballroom dance competitions. Technical requirements and organizer approvals still need to be confirmed at such time of nearing completion to ensure we are still meeting required mandates for these events.  THE ASPIRATION IS CLEAR: GIVE ARKANSAS A STRONGER POSITION, both on the Ballroom map and on the visitor and preferred destination list with tourism.  All the while, creating more opportunities for our community here at home.  If those events and the needed reconfiguring of the building can be completed, the impact will extend beyond the dance floor.  Visiting - competing dancers, families, instructors, musicians, caterers and event service businesses could secure additional paid opportunities.  The promise is both cultural and economic: expanded opportunities to experience the arts, thus, producing an automatic revenue generator for our local business community. \nThese are practical investments with a human purpose; a sheltered arrival matters to one who needs a little more time getting inside and outside, reliable heat and air makes it possible to participate comfortably, a usable performance space gives younger dancers and artists a place to share months of practice.  Each improvement helps turn the promise of welcome, arts, health and wellness into an every day experience. \nTogether, we can create the programs and offerings needed to provide permanent and welcoming place for learning, creating, connection and for thriving!  It is a place where community is built to last. We appreciate your support; every dollar counts, sharing our events, our mission and our campaign will help us reach beyond our immediate back yard.  Your advocacy can amplify our impact and ensure the ability for us to create a sustainable community asset for generations to come.  You are invaluable to us!  ",
     "primary": {
       "label": "The Gathering Place",
       "to": "/gathering-place"
